@@ -5,6 +5,7 @@ import {
   INTERNAL_PACKAGES,
   INTERNAL_PRODUCT_NAMES,
   scanFileName,
+  scanLinks,
   scanText,
 } from '../scripts/check-package-content.mjs'
 
@@ -57,4 +58,15 @@ test('文件检查：例外按路径放行', () => {
   const allow = [{ file: 'fixtures/.env', rule: 'secret', reason: 'test' }]
   assert.equal(scanFileName('fixtures/.env', allow).length, 0)
   assert.equal(scanFileName('other/.env', allow).length, 1)
+})
+
+test('链接检查：相对链接必须指向随包发布的文件', () => {
+  const files = ['README.md', 'docs/a.md', 'docs/language/b.md']
+  assert.equal(scanLinks('README.md', '见 [a](./docs/a.md)', files).length, 0)
+  assert.equal(scanLinks('docs/a.md', '见 [b](./language/b.md#x)', files).length, 0)
+  assert.equal(scanLinks('docs/a.md', '见 [b](./language/)', files).length, 0)
+  assert.equal(scanLinks('docs/a.md', '见 [脚本](../scripts/sync.mjs)', files).length, 1)
+  assert.equal(scanLinks('docs/a.md', '见 [线上](https://example.com)', files).length, 0)
+  assert.equal(scanLinks('docs/a.md', '见 [锚点](#x)', files).length, 0)
+  assert.equal(scanLinks('package.json', '[x](./nope.md)', files).length, 0)
 })
