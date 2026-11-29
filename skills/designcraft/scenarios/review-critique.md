@@ -22,7 +22,7 @@
 
 ## 步骤
 
-涉及类型倾向时，先按 [`docs/project-types.md`](../docs/project-types.md) 取类型与角色；类型只调权重，不替代维度评分。
+涉及类型倾向时，先按 [`docs/practice/project-types.md`](../docs/practice/project-types.md) 取类型与角色；类型只调权重，不替代维度评分。
 
 1. 明确场景、用户、主任务与最坏内容。
 2. 按维度逐项打分（1–5），每项附证据。

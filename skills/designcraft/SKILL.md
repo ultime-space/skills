@@ -21,7 +21,12 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 
 | 目录 | 放什么 |
 |---|---|
-| `docs/` | 面向 AI 的设计知识：基础、颜色、排版、空间与形状、布局、表面与光影、动效、状态、数据 / 图形 / 内容、构图、光学对齐、结构方案、项目类型与页面角色、感知质量、评审、风格 |
+| `docs/language/` | 九维度取值投影：颜色 / 文字 / 排版 / 布局 / 边界 / 面 / 光影 / 动画 / 结构（生成物） |
+| `docs/rules/` | 规范投影：原则 / 流程 / 状态 / 评审 / 计算索引 / 无障碍（生成物） |
+| `docs/guides/` | 偏好投影：配色方向等（生成物） |
+| `docs/experience/` | 方法论投影：构图 / 风格 / 风格复刻 / 间距分组 / 感知质量（生成物） |
+| `docs/practice/` | skill 独有的业务 / 类型层：结构方案库、项目类型与页面角色（本包维护） |
+| `docs/README.md` · `docs/USAGE.md` | 知识索引与用法（本包维护） |
 | `scenarios/` | 各维度评审、内容评审、设计批评、感知质量评审、页面 / 组件设计规格、风格构建、品牌色配置、评审分级、结构方案 |
 | `prompts/` | 输出格式 |
 | `templates/` | 评审报告、品牌色检查表、设计规格、批评报告、风格方案集、方案集 |
@@ -31,28 +36,28 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 
 | 任务 | 先读 | 产出 |
 |---|---|---|
-| 设计任务的前置判断 / 流程 | `docs/foundations.md` | 设计决策与输出建议 |
-| 排版评审 | `docs/typography.md` + `scenarios/review-typography.md` | 评审报告 |
-| 颜色评审 / 对比度 / 渐变 | `docs/color.md` + `scenarios/review-color.md` | 评审报告 |
-| 配色方向 / 从情绪词到三轴 | `docs/color.md` | 方向、起点与收口检查 |
-| 间距 / 尺寸 / 圆角 / 边界 | `docs/space-shape.md` + `scenarios/review-structure.md` | 评审报告 |
-| 页面结构 / 栅格 / 响应式 | `docs/layout.md` + `scenarios/review-structure.md` | 评审报告 |
-| 表面 / 层级 / 光影 | `docs/depth.md` + `scenarios/review-depth.md` | 评审报告 |
-| 动效 / 反馈 | `docs/motion.md` + `scenarios/review-motion.md` | 评审报告 |
-| 交互状态 | `docs/states.md` + `scenarios/review-states.md` | 评审报告 |
-| 数据 / 图形 / 内容 | `docs/data-graphics-content.md` + `scenarios/review-content.md` | 评审报告 |
-| 构图 / 场景 | `docs/composition.md` + `scenarios/review-critique.md` | 评审 / 批评报告 |
-| 光学对齐 / 图标与文字 / 圆角容器 | `docs/optical-alignment.md` | 对齐判断与修正建议 |
-| 项目类型 / 页面角色倾向（Audit / Plan） | `docs/project-types.md` | 类型与角色对照 + 倾向与不适用项 |
-| 结构方案（已有页面换排法） | `docs/patterns.md` + `scenarios/refine.md` | 方案集 |
-| 设计批评 | `docs/review.md` + `scenarios/review-critique.md` | 批评报告 |
-| 感知质量 / 高级感诊断（Audit） | `docs/perceived-quality.md` + `scenarios/review-quality.md` | 诊断单 + 修改顺序 |
-| 页面设计规格 | `docs/composition.md` + `docs/layout.md` + `scenarios/compose-page.md` | 设计规格 |
-| 组件设计规格 | `docs/space-shape.md` + `docs/states.md` + `scenarios/compose-component.md` | 设计规格 |
-| 构建风格 | `docs/style.md` + `scenarios/build-style.md` | 风格方案集 |
-| 参考已有风格复刻 | `docs/style.md` + `scenarios/reproduce-style.md` | 风格特征、差异归因与缺口清单 |
-| 配置品牌色 | `docs/color.md` + `scenarios/configure-brand-color.md` | 可达性结论 + 建议 |
-| 审计分级 / 边界 | `docs/color.md` + `scenarios/check-contrast-audit.md` | 分级说明 |
+| 设计任务的前置判断 / 流程 | `docs/rules/principles.md` + `docs/rules/process.md` | 设计决策与输出建议 |
+| 排版评审 | `docs/language/text.md` + `docs/language/typesetting.md` + `scenarios/review-typography.md` | 评审报告 |
+| 颜色评审 / 对比度 / 渐变 | `docs/language/color.md` + `scenarios/review-color.md` | 评审报告 |
+| 配色方向 / 从情绪词到三轴 | `docs/guides/color-selection.md` | 方向、起点与收口检查 |
+| 间距 / 尺寸 / 圆角 / 边界 | `docs/language/structure.md` + `docs/language/boundary.md` + `scenarios/review-structure.md` | 评审报告 |
+| 页面结构 / 栅格 / 响应式 | `docs/language/layout.md` + `scenarios/review-structure.md` | 评审报告 |
+| 表面 / 层级 / 光影 | `docs/language/surface.md` + `docs/language/light-shadow.md` + `scenarios/review-depth.md` | 评审报告 |
+| 动效 / 反馈 | `docs/language/motion.md` + `scenarios/review-motion.md` | 评审报告 |
+| 交互状态 | `docs/rules/states.md` + `scenarios/review-states.md` | 评审报告 |
+| 数据 / 图形 / 内容 | `docs/language/color.md` + `docs/language/typesetting.md` + `scenarios/review-content.md` | 评审报告 |
+| 构图 / 场景 | `docs/experience/composition.md` + `scenarios/review-critique.md` | 评审 / 批评报告 |
+| 光学对齐 / 图标与文字 / 圆角容器 | `docs/experience/composition.md` + `docs/language/typesetting.md` | 对齐判断与修正建议 |
+| 项目类型 / 页面角色倾向（Audit / Plan） | `docs/practice/project-types.md` | 类型与角色对照 + 倾向与不适用项 |
+| 结构方案（已有页面换排法） | `docs/practice/patterns.md` + `scenarios/refine.md` | 方案集 |
+| 设计批评 | `docs/rules/review.md` + `scenarios/review-critique.md` | 批评报告 |
+| 感知质量 / 高级感诊断（Audit） | `docs/experience/perceived-quality.md` + `scenarios/review-quality.md` | 诊断单 + 修改顺序 |
+| 页面设计规格 | `docs/experience/composition.md` + `docs/language/layout.md` + `scenarios/compose-page.md` | 设计规格 |
+| 组件设计规格 | `docs/language/structure.md` + `docs/rules/states.md` + `scenarios/compose-component.md` | 设计规格 |
+| 构建风格 | `docs/experience/style.md` + `scenarios/build-style.md` | 风格方案集 |
+| 参考已有风格复刻 | `docs/experience/style.md` + `docs/experience/style-replication.md` + `scenarios/reproduce-style.md` | 风格特征、差异归因与缺口清单 |
+| 配置品牌色 | `docs/guides/color-selection.md` + `docs/language/color.md` + `scenarios/configure-brand-color.md` | 可达性结论 + 建议 |
+| 审计分级 / 边界 | `docs/language/color.md` + `docs/rules/a11y.md` + `scenarios/check-contrast-audit.md` | 分级说明 |
 | 使用说明 | `docs/USAGE.md` | 模式、任务路由、提示词与输出边界 |
 | 知识库索引 | `docs/README.md` | 阅读顺序与单一归属 |
 | 输出格式 | `prompts/output.md` | 报告 / 清单 / 规格 / 方案集 |
@@ -60,7 +65,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 ## 先读
 
 1. 项目现状、平台、模式、密度与内容最坏情况。
-2. `docs/foundations.md`，确认范围与判断方式。
+2. `docs/rules/principles.md` 与 `docs/rules/process.md`，确认范围与判断方式。
 3. 相关维度文档与 `scenarios/`。
 4. 输出按 `prompts/output.md`；模板见 `templates/`。
 
@@ -96,17 +101,17 @@ Compose（设计规格）、Refine（结构方案）、Critique（设计批评�
 
 | 修改任务 | 先读 |
 |---|---|
-| 改样式 / 主题 | `docs/style.md` + `docs/depth.md` |
-| 改弹出层（带遮罩 / 无遮罩） | `docs/depth.md` + `docs/layout.md` + `docs/states.md` |
-| 改排版 / 字号 | `docs/typography.md` + `docs/data-graphics-content.md` |
-| 改表面 / 阴影 | `docs/depth.md` + `docs/space-shape.md` |
-| 改响应式 / 窄屏 | `docs/layout.md` + `docs/space-shape.md` + `docs/style.md` |
-| 改组件间距 / 圆角 | `docs/space-shape.md` + `docs/depth.md` |
+| 改样式 / 主题 | `docs/experience/style.md` + `docs/language/surface.md` |
+| 改弹出层（带遮罩 / 无遮罩） | `docs/language/surface.md` + `docs/language/layout.md` + `docs/rules/states.md` |
+| 改排版 / 字号 | `docs/language/typesetting.md` + `docs/language/text.md` |
+| 改表面 / 阴影 | `docs/language/surface.md` + `docs/language/light-shadow.md` |
+| 改响应式 / 窄屏 | `docs/language/layout.md` + `docs/language/structure.md` + `docs/experience/style.md` |
+| 改组件间距 / 圆角 | `docs/language/structure.md` + `docs/language/surface.md` |
 
 ## 工作流
 
 1. 确认范围：模式 / 平台 / 场景 / 目标。
-2. 找判据：先定位是原则、语言、颜色、排版、空间形状、光学对齐还是布局；判断「这类项目、这个页面先解决什么」时查 `docs/project-types.md`，出结构方案前先取类型卡与角色卡；判断「为什么显得高级或不高级」时查 `docs/perceived-quality.md`；结构方案的判据仍是方案库条目与五项代价，不是规范条款。
+2. 找判据：先定位是原则、语言、颜色、排版、空间形状、光学对齐还是布局；判断「这类项目、这个页面先解决什么」时查 `docs/practice/project-types.md`，出结构方案前先取类型卡与角色卡；判断「为什么显得高级或不高级」时查 `docs/experience/perceived-quality.md`；结构方案的判据仍是 `docs/practice/patterns.md` 条目与五项代价，不是规范条款。
 3. 换算：对比度换到 sRGB 相对亮度；透明 / 叠层先合成。
 4. 给最近可行档；没有就标「偏好」或「需要项目自定义」。
 5. 输出按 `prompts/output.md`，不写实现状态。

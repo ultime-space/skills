@@ -29,11 +29,11 @@ npx skills add ultime-space/skills --skill designcraft
 |---|---|---|
 | 设计评审 | 颜色、排版、间距、表面、动效、状态、内容、构图 | `scenarios/review-*.md` |
 | 方案与规格 | 页面 / 组件设计规格、结构方案、风格方案、品牌色 | `scenarios/compose-*`、`refine`、`build-style`、`configure-brand-color` |
-| 配色方向 | 从情绪词拆成冷暖 / 轻重 / 动静，给色相 / 明度 / 彩度起点 | [`docs/color.md`](./docs/color.md) |
+| 配色方向 | 从情绪词拆成冷暖 / 轻重 / 动静，给色相 / 明度 / 彩度起点 | [`docs/guides/color-selection.md`](./docs/guides/color-selection.md) |
 | 诊断与排序 | 感知质量、设计批评、评审排序 | `review-quality`、`review-critique` |
 | 修改任务 | 改样式 / 弹出层 / 排版 / 表面 / 响应式 / 间距 | [`docs/USAGE.md`](./docs/USAGE.md) 任务路由 |
 | 参考复刻 | 外部风格特征、交互逻辑、差异归因、缺口 | `scenarios/reproduce-style.md` |
-| 类型倾向 | 这类项目、这个页面先解决什么 | `docs/project-types.md` |
+| 类型倾向 | 这类项目、这个页面先解决什么 | `docs/practice/project-types.md` |
 
 ## 使用说明
 
@@ -116,7 +116,7 @@ Refine 只出方案集：结构线框在 Markdown 内，不产出 HTML、不改�
 **类型倾向**
 
 ```text
-用 Designcraft 按 docs/project-types.md 判断这类项目和这个页面先解决什么，Plan 模式。
+用 Designcraft 按 docs/practice/project-types.md 判断这类项目和这个页面先解决什么，Plan 模式。
 类型：<官网 / 门户 / 电商 / 工具 / 社区 / 后台 / 游戏 / 公共服务>；阶段：<获客 / 评估 / 决策>；角色：<入口 / 列表 / 详情 / 表单 …>。
 只给倾向、代价与不适用项，不套页面模板。
 ```
@@ -161,24 +161,12 @@ Refine 只出方案集：结构线框在 Markdown 内，不产出 HTML、不改�
 designcraft/
 ├── SKILL.md
 ├── docs/
-│   ├── README.md
-│   ├── USAGE.md
-│   ├── foundations.md
-│   ├── color.md
-│   ├── typography.md
-│   ├── space-shape.md
-│   ├── layout.md
-│   ├── depth.md
-│   ├── motion.md
-│   ├── states.md
-│   ├── data-graphics-content.md
-│   ├── composition.md
-│   ├── optical-alignment.md
-│   ├── patterns.md
-│   ├── project-types.md
-│   ├── review.md
-│   ├── perceived-quality.md
-│   └── style.md
+│   ├── README.md · USAGE.md
+│   ├── language/     九维度取值投影（生成物）
+│   ├── rules/        规范投影：原则 / 流程 / 状态 / 评审 / 计算索引（生成物）
+│   ├── guides/       偏好投影：配色方向 / 页结构 / 缩放容器（生成物）
+│   ├── experience/   方法论投影：构图 / 风格 / 复刻 / 间距分组 / 感知质量（生成物）
+│   └── practice/     本包维护：结构方案库、项目类型与页面角色
 ├── scenarios/
 │   ├── review-typography.md
 │   ├── review-color.md
@@ -206,7 +194,7 @@ designcraft/
 │   └── option-set.md
 ├── evals/                 golden-tasks 与 review-ordering 构造回放样本
 ├── tests/                 结构、版本对齐、相对链接、SKILL 路由、适用范围头、纯知识检查
-├── scripts/               release-check（版本 / CHANGELOG / 打包文件）
+├── scripts/               sync-design-docs（设计系统投影同步 + 漂移检查）· release-check（版本 / CHANGELOG / 打包文件）
 ├── package.json
 ├── VERSION
 └── CHANGELOG.md
@@ -223,6 +211,12 @@ npm pack --dry-run    # 查看实际打包文件
 ```
 
 `release-check` 会读取 npm 的实际打包清单，逐文件扫描内部仓库路径、内部包名、本地绝对路径与敏感文件；规则在 `scripts/check-package-content.mjs`，需要例外时在 `ALLOW` 里写明理由，不用注释绕过。发布前自检见 [CONTRIBUTING](./CONTRIBUTING.md#发布前自检)。
+
+## 版本与兼容
+
+自 1.0.0 起冻结导出面：`SKILL.md` 的 name / description、`files[]` 打包清单、`docs/` 分层结构（language / rules / guides / experience / practice）、三种模式（Audit / Plan / Apply）与 `prompts/output.md` 的输出契约。1.x 内保持兼容的扩展走 minor，破坏性变更走 major 并写明；1.0 之前的平铺路径（如 `docs/color.md`）已移除，不提供兼容别名。
+
+知识正文的取值以设计系统为真源，由同步投影生成；设计系统更新会随 skill 版本同步到投影，不改变本 skill 的导出面。
 
 ## 四条底线
 
@@ -247,8 +241,9 @@ Designcraft 是面向 AI 的设计知识，不复制外部正文。设计时对�
 
 ## 版本
 
-当前版本 `0.18.0`（见 [VERSION](./VERSION)）。
+当前版本 `1.0.0`（见 [VERSION](./VERSION)）。
 
+- `1.0.0`：知识库按设计系统四层重组（language / rules / guides / experience 生成投影 + practice 本包维护）；真源上移到设计系统文档，由同步脚本生成、随包发布；路由与场景引用改到新分层；新增漂移检查。破坏性重组，旧平铺路径不再可用；导出面自 1.0 冻结。
 - `0.18.0`：新增修改任务入口（先查下限 → 再查维度 → 最后给建议）；`review-critique` 补默认排序（跨切 → 共享规则 → 任务 → 结构 → 对齐 → 层级 → 交互 → 适配）；`docs/color.md` 新增配色方向（情绪词 → 冷暖 / 轻重 / 动静三轴）；新增 3 份**构造**评审样本用于回放，不冒充历史报告；补 `docs/USAGE.md` 与根 README「能做什么 / 使用说明」。
 - `0.17.0`：新增参考复刻场景 `scenarios/reproduce-style.md` 与 `docs/style.md` §11：按骨架 / 材质 / 光影 / 排版 / 密度提炼特征，交互逻辑优先，差异归因到逻辑、参数、组合或缺层；补内容分块地图，并同步层级容器 / 根面与间距档适用范围到评审边界。
 - `0.16.0`：面与深度章收敛为表面风格五维——面差、边界、间隔、光影、厚度；三档预设改为命名组合；补组合建议与「边界与光影默认不并用」等优先规则。

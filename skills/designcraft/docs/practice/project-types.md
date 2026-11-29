@@ -1,7 +1,7 @@
 # 项目类型与页面角色
 
 > 适用：判断「这类项目、这个页面先解决什么」；给倾向与权重，不给模板，也不替代结构方案。
-> 与其它文档的分工：本文件回答「先解决什么」；[patterns.md](./patterns.md) 回答「怎么排」；[composition.md](./composition.md) 回答「构图维度怎么取向」；合规判断仍走 [review.md](./review.md)。
+> 与其它文档的分工：本文件回答「先解决什么」；[patterns.md](./patterns.md) 回答「怎么排」；[composition.md](../experience/composition.md) 回答「构图维度怎么取向」；合规判断仍走 [review.md](../rules/review.md)。
 
 ## 1 怎么用
 
