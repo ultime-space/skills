@@ -156,6 +156,31 @@ export function scanText(relative, text, allow = ALLOW, rules = CONTENT_RULES) {
   return findings
 }
 
+/**
+ * 链接层检查：发布物内的相对链接必须指向同批发布的文件。
+ * 仓库里存在不代表包里有——正文指向未随包发布的目录（例如仅开发用的 scripts/）时，
+ * 读者在包里看到的是死链，文件层与内容层都拦不住。
+ */
+export function scanLinks(relative, text, files) {
+  if (!relative.toLowerCase().endsWith('.md')) return []
+  const shipped = new Set(files)
+  const shippedDir = (dir) => dir !== '' && files.some((file) => file.startsWith(`${dir}/`))
+  const findings = []
+  text.split(/\r?\n/).forEach((line, index) => {
+    for (const match of line.matchAll(/\]\(([^)\s]+)\)/g)) {
+      const target = match[1]
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) continue
+      const clean = target.split('#')[0].split('?')[0].trim()
+      if (!clean) continue
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(relative), clean))
+      const dir = resolved.replace(/\/+$/, '')
+      if (shipped.has(resolved) || shipped.has(dir) || shippedDir(dir)) continue
+      findings.push(`链接检查 ${relative}:${index + 1} [missing-target] 链接指向不随包发布的文件：${target}`)
+    }
+  })
+  return findings
+}
+
 export function collectPackageFindings(root = ROOT) {
   const base = fs.realpathSync(path.resolve(root))
   const findings = []
@@ -183,6 +208,7 @@ export function collectPackageFindings(root = ROOT) {
       findings.push(`文件检查 ${relative} [unscanned] 文本超过 1 MB，未扫描`)
     } else if (text !== null) {
       findings.push(...scanText(relative, text))
+      findings.push(...scanLinks(relative, text, files))
     }
   }
 
