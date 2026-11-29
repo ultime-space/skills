@@ -22,6 +22,10 @@ const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 /**
  * 边界数据：只在这里维护当前内部包名与内部产品名。
  * 测试不写具体产品，只验证「任意内部名会被拦、公开名不会被误拦」。
+ *
+ * `Ultime` 只出现在 INTERNAL_TERMS、不进 CONTENT_RULES：组织名是正当署名（对外产品都叫
+ * Ultime-<产品>，CHANGELOG 会写「与 Ultime 其它发布包统一基线」），红线是跨产品指向——
+ * 别的产品名、内部包名、内部目录与路径。知识正文另由各包的结构测试约束。
  */
 export const INTERNAL_PACKAGES = ['checks', 'core', 'drafter', 'kit', 'studio', 'cli']
 export const INTERNAL_PRODUCT_NAMES = ['drafter', 'viewer']
