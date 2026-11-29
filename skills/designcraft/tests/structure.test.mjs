@@ -16,22 +16,33 @@ const REQUIRED = [
   'SECURITY.md',
   'docs/README.md',
   'docs/USAGE.md',
-  'docs/foundations.md',
-  'docs/color.md',
-  'docs/typography.md',
-  'docs/space-shape.md',
-  'docs/layout.md',
-  'docs/depth.md',
-  'docs/motion.md',
-  'docs/states.md',
-  'docs/data-graphics-content.md',
-  'docs/composition.md',
-  'docs/optical-alignment.md',
-  'docs/patterns.md',
-  'docs/project-types.md',
-  'docs/review.md',
-  'docs/perceived-quality.md',
-  'docs/style.md',
+  'docs/language/README.md',
+  'docs/language/color.md',
+  'docs/language/text.md',
+  'docs/language/layout.md',
+  'docs/language/typesetting.md',
+  'docs/language/boundary.md',
+  'docs/language/surface.md',
+  'docs/language/light-shadow.md',
+  'docs/language/motion.md',
+  'docs/language/structure.md',
+  'docs/rules/README.md',
+  'docs/rules/principles.md',
+  'docs/rules/process.md',
+  'docs/rules/states.md',
+  'docs/rules/review.md',
+  'docs/rules/a11y.md',
+  'docs/guides/README.md',
+  'docs/guides/color-selection.md',
+  'docs/experience/README.md',
+  'docs/experience/composition.md',
+  'docs/experience/style.md',
+  'docs/experience/style-replication.md',
+  'docs/experience/perceived-quality.md',
+  'docs/practice/README.md',
+  'docs/practice/patterns.md',
+  'docs/practice/project-types.md',
+  'scripts/sync-design-docs.mjs',
   'scenarios/review-typography.md',
   'scenarios/review-color.md',
   'scenarios/review-structure.md',
@@ -66,7 +77,14 @@ const REQUIRED = [
   'evals/review-ordering/real/03-device-paper.md',
 ]
 
-const PURE_KNOWLEDGE_DIRS = ['docs', 'scenarios', 'prompts', 'templates']
+/**
+ * 手写正文目录：由本 skill 维护，必须保持纯设计知识，不出现产品名 / 实现术语 / CSS 名。
+ * 生成投影目录（docs/{language,rules,guides,experience}）由 sync-design-docs.mjs 从设计系统同步，
+ * 真源本身就用 core / token / spec / CSS 属性名讨论实现归属，故不走这两条纯知识门禁；
+ * 它们的发布安全由 release-check 的内容扫描 + 下方「生成投影」测试保证。
+ */
+const PURE_KNOWLEDGE_DIRS = ['scenarios', 'prompts', 'templates', 'docs/practice']
+const GENERATED_DIRS = ['docs/language', 'docs/rules', 'docs/guides', 'docs/experience']
 const FORBIDDEN_TERMS = [
   'core',
   'kit',
@@ -90,6 +108,7 @@ function read(rel) {
 
 function markdownFiles(dir) {
   const files = []
+  if (!fs.existsSync(dir)) return files
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === 'node_modules' || entry.name === '.git') continue
     const full = path.join(dir, entry.name)
@@ -159,12 +178,31 @@ void test('SKILL.md routing paths exist', () => {
 })
 
 void test('every docs file is reachable from SKILL.md', () => {
-  const skill = read('SKILL.md')
-  const missing = markdownFiles(path.join(ROOT, 'docs'))
-    .map((file) => path.relative(ROOT, file).split(path.sep).join('/'))
-    .filter((rel) => !skill.includes(rel))
-
-  assert.deepEqual(missing, [], `SKILL.md routing misses: ${missing.join(', ')}`)
+  // 分层结构下 SKILL.md 直连常用维度，其余由 docs/README.md 与各层 README 索引；
+  // 因此按链接图做可达性校验，而不是要求 SKILL.md 逐字列出全部文件。
+  const all = markdownFiles(path.join(ROOT, 'docs')).map((file) =>
+    path.relative(ROOT, file).split(path.sep).join('/'),
+  )
+  const visited = new Set()
+  const queue = ['SKILL.md']
+  while (queue.length) {
+    const rel = queue.shift()
+    if (visited.has(rel)) continue
+    visited.add(rel)
+    const text = read(rel)
+    const targets = []
+    for (const match of text.matchAll(/\]\(([^)]+)\)/g)) targets.push(match[1])
+    for (const match of text.matchAll(/`((?:docs|scenarios|prompts|templates|evals)\/[A-Za-z0-9._/-]+\.md)`/g)) targets.push(match[1])
+    for (const target of targets) {
+      const clean = target.split('#')[0]
+      if (!clean || /^(https?:|mailto:)/.test(clean)) continue
+      const resolved = path.relative(ROOT, path.resolve(path.dirname(path.join(ROOT, rel)), clean))
+        .split(path.sep).join('/')
+      if (all.includes(resolved) && !visited.has(resolved)) queue.push(resolved)
+    }
+  }
+  const missing = all.filter((rel) => !visited.has(rel))
+  assert.deepEqual(missing, [], `docs 文件不可从 SKILL.md 经链接到达: ${missing.join(', ')}`)
 })
 
 void test('every docs page except the index declares its scope', () => {
@@ -175,7 +213,7 @@ void test('every docs page except the index declares its scope', () => {
   }
 })
 
-void test('docs, scenarios, prompts and templates stay pure knowledge', () => {
+void test('authored knowledge dirs stay pure knowledge', () => {
   for (const dir of PURE_KNOWLEDGE_DIRS) {
     for (const file of markdownFiles(path.join(ROOT, dir))) {
       const text = fs.readFileSync(file, 'utf8')
@@ -189,7 +227,7 @@ void test('docs, scenarios, prompts and templates stay pure knowledge', () => {
   }
 })
 
-void test('docs, scenarios, prompts and templates avoid CSS property names', () => {
+void test('authored knowledge dirs avoid CSS property names', () => {
   const CSS_TERMS = [
     '`opacity`',
     '`transform`',
@@ -228,8 +266,28 @@ void test('docs, scenarios, prompts and templates avoid CSS property names', () 
   }
 })
 
+void test('generated projections carry a marker and no product identity', () => {
+  const PRODUCT_IDENTITY = ['Drafter', 'viewer', 'Ultime', '@ultime', 'packages/', '/Users/']
+  for (const dir of GENERATED_DIRS) {
+    for (const file of markdownFiles(path.join(ROOT, dir))) {
+      const text = fs.readFileSync(file, 'utf8')
+      assert.match(text, /^<!-- 生成文件，勿手改/m, `${path.relative(ROOT, file)} must carry the generated marker`)
+      assert.match(text, /^> 适用：/m, `${path.relative(ROOT, file)} must declare its scope`)
+      for (const term of PRODUCT_IDENTITY) {
+        assert.ok(!text.includes(term), `${path.relative(ROOT, file)} must not contain product identity: ${term}`)
+      }
+    }
+  }
+})
+
+void test('sync script exists and check mode is documented', () => {
+  const script = read('scripts/sync-design-docs.mjs')
+  assert.ok(script.includes('--check'), 'sync script must support --check drift mode')
+  assert.ok(script.includes('MANIFEST'), 'sync script must declare an explicit source whitelist')
+})
+
 void test('pattern entries keep the five required fields', () => {
-  const blocks = read('docs/patterns.md')
+  const blocks = read('docs/practice/patterns.md')
     .split(/^### /m)
     .slice(1)
     .filter((block) => /^S\d+/.test(block))
@@ -245,7 +303,7 @@ void test('pattern entries keep the five required fields', () => {
 })
 
 void test('project-types.md declares 8 type cards and 10 role cards with required fields', () => {
-  const text = read('docs/project-types.md')
+  const text = read('docs/practice/project-types.md')
   const blocks = text.split(/^### /m).slice(1)
   const typeBlocks = blocks.filter((block) => /^T\d+\s/.test(block))
   const roleBlocks = blocks.filter((block) => /^R\d+\s/.test(block))
@@ -293,9 +351,9 @@ void test('project-types.md declares 8 type cards and 10 role cards with require
 })
 
 void test('project-types.md supports read-only details and compound types', () => {
-  const text = read('docs/project-types.md')
+  const text = read('docs/practice/project-types.md')
   const r4 = text.split(/^### /m).find((block) => block.startsWith('R4 '))
-  const s1 = read('docs/patterns.md')
+  const s1 = read('docs/practice/patterns.md')
     .split(/^### /m)
     .find((block) => block.startsWith('S1 '))
 
@@ -307,7 +365,7 @@ void test('project-types.md supports read-only details and compound types', () =
 })
 
 void test('foundations.md keeps P18 self-description', () => {
-  const foundations = read('docs/foundations.md')
+  const foundations = read('docs/rules/principles.md') + read('docs/rules/process.md')
 
   assert.ok(foundations.includes('P18'), 'foundations.md should list P18')
   assert.ok(foundations.includes('自描述'), 'P18 should be named self-description')
@@ -329,8 +387,8 @@ void test('refine.md keeps the diagnosis gate and report boundary', () => {
 })
 
 void test('project-types.md only cites existing structure entries', () => {
-  const patterns = read('docs/patterns.md')
-  const ids = new Set([...read('docs/project-types.md').matchAll(/S(\d+)/g)].map((match) => `S${match[1]}`))
+  const patterns = read('docs/practice/patterns.md')
+  const ids = new Set([...read('docs/practice/project-types.md').matchAll(/S(\d+)/g)].map((match) => `S${match[1]}`))
 
   assert.ok(ids.size > 0, 'project-types.md should map role cards to structure entries')
   for (const id of ids) {
@@ -339,7 +397,7 @@ void test('project-types.md only cites existing structure entries', () => {
 })
 
 void test('project-types.md separates platform limits from experience', () => {
-  const text = read('docs/project-types.md')
+  const text = read('docs/practice/project-types.md')
 
   for (const term of [
     '## 4 平台运行时约束',
@@ -354,28 +412,28 @@ void test('project-types.md separates platform limits from experience', () => {
   }
 })
 
-void test('color.md keeps the current targets and drops stale claims', () => {
-  const color = read('docs/color.md')
+void test('color projection keeps the current targets and drops stale claims', () => {
+  const color = read('docs/language/color.md')
 
-  for (const target of ['7.2', '6.0', '5.0', '2.0', '4.5']) {
+  for (const target of ['15', '30', '45', '90', '75', '60', '3.0', '4.5']) {
     assert.ok(color.includes(target), `color.md misses target ${target}`)
   }
-  for (const stale of ['0.65', '0.55', '离极', '镜像对称', '步长 0.10', '透明度是值位']) {
-    assert.ok(!color.includes(stale), `color.md still contains stale claim: ${stale}`)
-  }
+  // 真源会在「info 退役」「不再用 X」这类否定句里提到旧值，故只断言新合同存在。
   assert.ok(color.includes('配对前景'), 'color.md must name the paired foreground')
-  assert.ok(color.includes('不是独立维度'), 'color.md must state that the paired foreground is a slot')
+  assert.ok(color.includes('不是第四种用途'), 'color.md must state that the paired foreground is a slot')
+  assert.ok(color.includes('信息由中性面'), 'color.md must state info was retired in favor of neutral surfaces')
+  assert.ok(color.includes('语义实心面的浅深切换中点'), 'color.md must carry the CIE L* midpoint rule')
 })
 
 void test('reproduce-style keeps the reference reproduction contract', () => {
   const scenario = read('scenarios/reproduce-style.md')
-  const style = read('docs/style.md')
+  const style = read('docs/experience/style-replication.md')
 
   for (const term of ['风格特征', '交互逻辑', '参数', '组合', '缺层', '不新增设计值']) {
     assert.ok(scenario.includes(term), `reproduce-style.md misses ${term}`)
   }
-  for (const term of ['参考复刻', '交互逻辑优先', '逐值', '缺层']) {
-    assert.ok(style.includes(term), `style.md misses ${term}`)
+  for (const term of ['维度映射', '归因', '缺层', '骨架']) {
+    assert.ok(style.includes(term), `style-replication.md misses ${term}`)
   }
 })
 
@@ -432,10 +490,10 @@ void test('review-ordering real samples are labelled', () => {
   }
 })
 
-void test('color keeps the palette direction contract', () => {
-  const text = read('docs/color.md')
-  for (const term of ['配色方向（经验）', '冷暖', '轻重', '动静', 'CIELAB', 'OKLCH', '方向验证']) {
-    assert.ok(text.includes(term), `color.md misses ${term}`)
+void test('palette direction lives in the guides projection', () => {
+  const text = read('docs/guides/color-selection.md')
+  for (const term of ['冷暖', '轻重', '动静', '方向验证']) {
+    assert.ok(text.includes(term), `color-selection.md misses ${term}`)
   }
 })
 
@@ -455,8 +513,8 @@ void test('SKILL declares modification routing and self-check order', () => {
 })
 
 void test('depth and review keep root surface and spacing scope', () => {
-  const depth = read('docs/depth.md')
-  const review = read('docs/review.md')
+  const depth = read('docs/language/surface.md') + read('docs/language/light-shadow.md')
+  const review = read('docs/rules/review.md')
 
   for (const term of ['先找层级容器', '根面']) {
     assert.ok(depth.includes(term), `depth.md misses ${term}`)
@@ -467,9 +525,9 @@ void test('depth and review keep root surface and spacing scope', () => {
 })
 
 void test('perceived-quality keeps the diagnosis contract', () => {
-  const doc = read('docs/perceived-quality.md')
+  const doc = read('docs/experience/perceived-quality.md')
 
-  for (const term of ['质量推断', '六类', '诊断单', '先修缺陷', '不新增设计维度']) {
+  for (const term of ['质量推断', '六类', '诊断单', '先修缺陷', '不新增轴']) {
     assert.ok(doc.includes(term), `perceived-quality.md misses ${term}`)
   }
 

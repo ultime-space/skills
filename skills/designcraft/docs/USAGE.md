@@ -18,23 +18,23 @@
 
 | 我要… | 先读 | 产出 |
 |---|---|---|
-| 评审颜色 / 对比度 | `docs/color.md` + `scenarios/review-color.md` | 评审报告 |
-| 选配色方向 / 从情绪词到三轴 | `docs/color.md` | 方向、起点与收口检查 |
-| 评审排版 / 字号角色 | `docs/typography.md` + `scenarios/review-typography.md` | 评审报告 |
-| 评审间距 / 圆角 / 边界 | `docs/space-shape.md` + `scenarios/review-structure.md` | 评审报告 |
-| 评审表面 / 光影 | `docs/depth.md` + `scenarios/review-depth.md` | 评审报告 |
-| 评审动效 / 状态 | `docs/motion.md` / `docs/states.md` + 对应场景 | 评审报告 |
-| 评审内容 / 数据图形 | `docs/data-graphics-content.md` + `scenarios/review-content.md` | 评审报告 |
-| 诊断「不够高级」 | `docs/perceived-quality.md` + `scenarios/review-quality.md` | 诊断单 + 修改顺序 |
-| 设计批评 / 排序 | `docs/review.md` + `scenarios/review-critique.md` | 批评报告 |
-| 页面 / 组件设计规格 | `docs/composition.md` / `docs/layout.md` / `docs/space-shape.md` + `compose-*` | 设计规格 |
-| 换结构方案 | `docs/patterns.md` + `scenarios/refine.md` | 方案集 |
-| 构建风格 | `docs/style.md` + `scenarios/build-style.md` | 风格方案集 |
-| 参考已有风格复刻 | `docs/style.md` + `scenarios/reproduce-style.md` | 特征、归因、缺口清单 |
-| 配置品牌色 | `docs/color.md` + `scenarios/configure-brand-color.md` | 可达性结论 + 建议 |
+| 评审颜色 / 对比度 | `docs/language/color.md` + `scenarios/review-color.md` | 评审报告 |
+| 选配色方向 / 从情绪词到三轴 | `docs/guides/color-selection.md` | 方向、起点与收口检查 |
+| 评审排版 / 字号角色 | `docs/language/typesetting.md` + `scenarios/review-typography.md` | 评审报告 |
+| 评审间距 / 圆角 / 边界 | `docs/language/structure.md` / `docs/language/boundary.md` + `scenarios/review-structure.md` | 评审报告 |
+| 评审表面 / 光影 | `docs/language/surface.md` / `docs/language/light-shadow.md` + `scenarios/review-depth.md` | 评审报告 |
+| 评审动效 / 状态 | `docs/language/motion.md` / `docs/rules/states.md` + 对应场景 | 评审报告 |
+| 评审内容 / 数据图形 | `docs/language/typesetting.md` + `scenarios/review-content.md` | 评审报告 |
+| 诊断「不够高级」 | `docs/experience/perceived-quality.md` + `scenarios/review-quality.md` | 诊断单 + 修改顺序 |
+| 设计批评 / 排序 | `docs/rules/review.md` + `scenarios/review-critique.md` | 批评报告 |
+| 页面 / 组件设计规格 | `docs/experience/composition.md` / `docs/language/layout.md` / `docs/language/structure.md` + `compose-*` | 设计规格 |
+| 换结构方案 | `docs/practice/patterns.md` + `scenarios/refine.md` | 方案集 |
+| 构建风格 | `docs/experience/style.md` + `scenarios/build-style.md` | 风格方案集 |
+| 参考已有风格复刻 | `docs/experience/style-replication.md` + `scenarios/reproduce-style.md` | 特征、归因、缺口清单 |
+| 配置品牌色 | `docs/guides/color-selection.md` + `scenarios/configure-brand-color.md` | 可达性结论 + 建议 |
 | 修改任务前自检 | `SKILL.md`「修改任务入口」 | 必读维度与自检顺序 |
-| 判断项目 / 页面先解决什么 | `docs/project-types.md` | 类型与角色倾向 |
-| 光学对齐 | `docs/optical-alignment.md` | 对齐判断与修正建议 |
+| 判断项目 / 页面先解决什么 | `docs/practice/project-types.md` | 类型与角色倾向 |
+| 光学对齐 | `docs/experience/composition.md` + `docs/language/typesetting.md` | 对齐判断与修正建议 |
 
 ## 三、提示词
 

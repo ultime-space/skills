@@ -3,7 +3,7 @@
 ## 评审报告
 
 1. **结论**：通过 / 需调整 / 无法判定。
-2. **判据**：引用 `docs/foundations.md`、`docs/color.md`、`docs/typography.md`、`docs/space-shape.md`、`docs/layout.md`、`docs/optical-alignment.md` 或 `docs/perceived-quality.md` 的规则；不引用就不算规范。
+2. **判据**：引用 `docs/rules/`、`docs/language/`、`docs/guides/` 或 `docs/experience/` 下对应篇，或 `docs/practice/` 的方案库 的规则；不引用就不算规范。
 3. **证据**：原值、合成后的值、实测对比度、目标与门槛。
 4. **最近可行档**：档位、偏差、代价；没有就写「需要项目自定义」。
 5. **风险**：未知底、模式嵌套、放大 / 窄视口 / 译文增长、热区与焦点。
