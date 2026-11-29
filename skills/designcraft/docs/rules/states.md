@@ -99,7 +99,7 @@
 
 **焦点环几何归 §6.6**
 
-- 推荐：`outline` 2px + offset。
+- 推荐：保留浏览器默认 `outline`；宽度 / 偏移与样式由组件与风格层决定，core 不发焦点环 token。规范只要求可见、与相邻颜色 ≥3:1。
 - 反例 / 风险：用 `border` / `box-shadow` 冒充。
 
 ### 10.3.3 pressed / dragged

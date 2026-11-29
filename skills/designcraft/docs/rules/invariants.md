@@ -18,7 +18,7 @@
 | 大字号文本 | — | 3.0 |
 | 图元 / 控件识别 | — | 3.0 |
 | 描边三档 | ≥15 / ≥30 / ≥45 Lc（强档 ∧ ≥3:1；用途见 [§6.6](../language/boundary.md#66-边界焦点与选中)） | — |
-| 状态叠墨 | hover 1.08 / pressed 1.12 / disabled 1.03（用法见 [§4.4.3](../language/color.md#443-状态色派生)） | — |
+| 状态叠墨 | 固定梯度：浅 8 / 12 / 10 / 4%、深 6 / 10 / 8 / 3%（hover / pressed / selected / disabled）；不承诺对比度（用法见 [§4.4.3](../language/color.md#443-状态色派生)） | — |
 
 **使用规则**
 
@@ -54,6 +54,7 @@
 | 数值 / 名字 | 主人 |
 |---|---|
 | 面阶目标、画布对称比 | [surface-material.md](../language/surface.md#71-面--层级--填充--厚度) |
+| 色轴档位、派生参数与 tint | [color.md §4.2.6](../language/color.md#426-色轴值域与派生函数) |
 | 阴影三层、环境遮蔽几何 | [light-shadow.md](../language/light-shadow.md#822-投影的三层结构) |
 | 时长 / 循环 / 延迟 / 曲线 | [motion.md](../language/motion.md#92-四条轴) |
 | 间距 / 尺寸 / 圆角档 | [space-shape.md](../language/structure.md) |
