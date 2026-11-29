@@ -111,12 +111,12 @@ skills/
     │   └── evals/       golden tasks（人工回归）
     └── designcraft/     设计系统设计知识
         ├── SKILL.md
-        ├── docs/        原则、颜色、排版、空间与形状、深度、动效、状态、内容、构图、光学对齐、结构方案、评审、风格
+        ├── docs/        分层知识：language / rules / guides / experience（同步生成）+ practice（本包维护）
         ├── scenarios/   组件 / 页面组合、结构方案、品牌色、风格 brief、各类评审
         ├── prompts/     输出格式
         ├── templates/   设计规格 / 评审报告 / 风格 brief / 方案集
-        ├── scripts/     发布与结构检查
-        ├── tests/       包结构与链接校验
+        ├── scripts/     知识投影同步与发布检查
+        ├── tests/       包结构、链接与投影漂移校验
         └── evals/       golden tasks（人工回归）
 ```
 
