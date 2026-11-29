@@ -123,7 +123,60 @@ const NEUTRALIZE = [
   ['Drafter', '设备壳产物'],
   ['viewer', '预览产物'],
   ['Ultime', '本系统'],
+  ['docs/core/usage.md', '产物文档'],
+  ['core/api`，seed 与产物见 `core/usage', '实现文档'],
+  ['（core/usage、core/tools）', '（实现文档）'],
+  ['core/usage 与 core/tools', '实现文档'],
+  ['`core/usage` §4.2', '`实现文档` §4.2'],
+  ['（`产物文档`、`tools.md`）', '（seed 与工具说明）'],
+  ['core/api', '实现文档'],
+  ['core/usage', '实现文档'],
+  ['core/tools', '实现文档'],
+  ['pnpm core:check', '实现侧检查'],
+  ['pnpm core:test', '实现侧检查'],
+  ['（产物文档、产物文档）', '（实现文档）'],
+  ['见 产物文档 与 产物文档', '见实现文档'],
+  ['`实现侧检查` 与 `实现侧检查`', '实现侧检查'],
+  ['`core` 与 `engineering`', '实现文档与工程规范'],
+  ['core 谁实现', '谁实现'],
+  ['core 实现', '实现侧'],
+  ['不是 core 的实现说明', '不是实现说明'],
+  ['design-philosophy.md', '设计哲学'],
+  ['design-philosophy', '设计哲学'],
+  ['见 设计哲学', '见设计哲学'],
+  ['spec/', 'rules/'],
+  ['core ', '实现层'],
+  ['core', '实现层'],
+  ['engineering', '工程文档'],
+  ['指向 实现层', '指向实现层'],
+  ['再改 实现层', '再改实现层'],
+  ['是 实现层', '是实现层'],
+  ['对应 实现层', '对应实现层'],
+  ['重跑 实现侧检查', '重跑实现侧检查'],
+  ['归 实现文档', '归实现文档'],
+  ['见 实现文档', '见实现文档'],
+  ['当 实现层', '当实现层'],
+  ['等 实现层', '等实现层'],
+  ['为 实现层', '为实现层'],
+  ['约束 实现层', '约束实现层'],
+  ['实现层/ ', '实现层 / '],
 ]
+
+/** 公式索引的「实现」列只保留实现侧能力，不公开函数名与模块路径。 */
+function sanitizeComputation(text) {
+  return text
+    .split('\n')
+    .map((line) => {
+      if (!line.startsWith('|')) return line
+      const cells = line.split('|')
+      if (cells.length !== 7) return line
+      if (/`model\/|`[a-zA-Z][a-zA-Z0-9]*`|derive[A-Z]|solve[A-Z]|easingFamily|neutralAxisPath/.test(cells[4])) {
+        cells[4] = ' 实现侧派生 '
+      }
+      return cells.join('|')
+    })
+    .join('\n')
+}
 
 function sanitize(text) {
   let out = text
@@ -149,11 +202,10 @@ function replaceHeader(text, sourceRel) {
     if (line.startsWith('> ')) { start += 1; continue }
     break
   }
-  const sourceBlock = path.posix.dirname(sourceRel)
   const header = [
-    '<!-- 生成文件，勿手改：由 sync-design-docs.mjs 同步。修改真源后重跑同步。 -->',
-    `> 适用：本文件是设计知识投影；维度取值、公式与判据以设计系统 ${sourceBlock} 真源为准。`,
-    `> 生成：勿手改；源 ${sourceRel}（设计系统同层文档）。`,
+    '<!-- 生成文件，勿手改：由知识同步脚本从上游设计知识生成。 -->',
+    '> 适用：本文件是设计知识投影；维度取值、公式与判据以包内规则正文为准。',
+    '> 生成：勿手改；修改上游真源后重跑同步。',
     '',
   ]
   return header.concat(body.slice(start)).join('\n').replace(/\n{3,}/g, '\n\n')
@@ -162,7 +214,8 @@ function replaceHeader(text, sourceRel) {
 function render(sourceRel, destRel) {
   const raw = fs.readFileSync(path.join(SOURCE, sourceRel), 'utf8')
   const piped = transformLinks(stripInternalSections(replaceHeader(raw, sourceRel)), sourceRel, destRel)
-  return sanitize(piped).trimEnd() + '\n'
+  const sanitized = sanitize(piped)
+  return (sourceRel === 'spec/computation.md' ? sanitizeComputation(sanitized) : sanitized).trimEnd() + '\n'
 }
 
 if (check) {

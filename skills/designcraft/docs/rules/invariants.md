@@ -1,6 +1,6 @@
-<!-- 生成文件，勿手改：由 sync-design-docs.mjs 同步。修改真源后重跑同步。 -->
-> 适用：本文件是设计知识投影；维度取值、公式与判据以设计系统 spec 真源为准。
-> 生成：勿手改；源 spec/invariants.md（设计系统同层文档）。
+<!-- 生成文件，勿手改：由知识同步脚本从上游设计知识生成。 -->
+> 适用：本文件是设计知识投影；维度取值、公式与判据以包内规则正文为准。
+> 生成：勿手改；修改上游真源后重跑同步。
 
 ## 对比目标总表
 
@@ -69,4 +69,4 @@
 | 光槽（`highlight.key` / `highlight.ambient` / `shade.key` / `shadow` / `occlusion`） | [light-shadow.md](../language/light-shadow.md#84-边界与光影槽位) |
 | 面阶 / 厚度（`canvas` / `raised` / `overlay` / `inset` × `flat` / `convex` / `concave`） | [surface-material.md](../language/surface.md#71-面--层级--填充--厚度) |
 | 表面风格五维 / 四读法 | [composition.md](../experience/composition.md#136-表面风格五维与四读法) |
-| 判据 ID | design-philosophy.md |
+| 判据 ID | 设计哲学 |

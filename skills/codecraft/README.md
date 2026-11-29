@@ -147,7 +147,7 @@ npx @ultime/codecraft audit --root <项目路径>   # 静态规则 + 告警；ga
 
 ```text
 用 Codecraft 按 scenarios/architecture-report.md 出一份代码架构分析报告。
-只读，不改文件；不做业务架构，先不画图。
+只读，不改文件；只做代码架构，业务架构与图由其它流程负责。
 ```
 
 只启用 skill、不说 Codecraft 时，agent 可能按普通项目分析处理，不保证走 Audit 模式。带上名字最稳。
@@ -193,7 +193,7 @@ npx @ultime/codecraft audit --root <项目路径>   # 静态规则 + 告警；ga
 
 ```text
 用 Codecraft 按 scenarios/architecture-report.md 出一份代码架构分析报告。
-范围：<目录 / 包>；只读；不做业务架构，先不画图；按 templates/architecture-report.md 输出。
+范围：<目录 / 包>；只读；只做代码架构，业务架构与图由其它流程负责；按 templates/architecture-report.md 输出。
 ```
 
 **新项目架构设计**
