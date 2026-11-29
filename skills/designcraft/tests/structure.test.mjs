@@ -425,6 +425,24 @@ void test('color projection keeps the current targets and drops stale claims', (
   assert.ok(color.includes('语义实心面的浅深切换中点'), 'color.md must carry the CIE L* midpoint rule')
 })
 
+void test('authored layers carry no retired contrast targets', () => {
+  // 场景 / 模板 / README 不同步自设计系统，取值要人工跟；这条把「跟丢了」变成红灯。
+  const RETIRED = ['7.2', '1.16', '1.45', 'isOpen']
+  const files = [
+    'README.md',
+    'SKILL.md',
+    ...['scenarios', 'prompts', 'templates', 'docs/practice'].flatMap((dir) =>
+      markdownFiles(path.join(ROOT, dir)).map((file) => path.relative(ROOT, file).split(path.sep).join('/')),
+    ),
+  ]
+  for (const rel of files) {
+    const text = read(rel)
+    for (const term of RETIRED) {
+      assert.ok(!text.includes(term), `${rel} still carries a retired value: ${term}`)
+    }
+  }
+})
+
 void test('reproduce-style keeps the reference reproduction contract', () => {
   const scenario = read('scenarios/reproduce-style.md')
   const style = read('docs/experience/style-replication.md')

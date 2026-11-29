@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-11-29
+
+- 修正场景层取值漂移：`review-color` 的目标改为 APCA Lc 主 ≥90 / 次 ≥75 / 辅 ≥60（旧写法仍是 1.2 档比），`check-contrast-audit` 的分级改为双判据——APCA 定档、WCAG 定门槛，不再把 APCA 当参考信息。
+- 新增结构测试：手写层（`scenarios/` / `prompts/` / `templates/` / `docs/practice/` / README / SKILL）不得出现退役取值，避免生成投影更新后场景层跟丢。
+
 ## 1.0.0 - 2026-11-29
 
 - 知识库按设计系统四层重组：语言 / 规范 / 指南 / 经验改为 `docs/language/`、`docs/rules/`、`docs/guides/`、`docs/experience/`；原平铺 14 篇知识文档不再存在，改由同步脚本从设计系统生成、随包发布且自包含。

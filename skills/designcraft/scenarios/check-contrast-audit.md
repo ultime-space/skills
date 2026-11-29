@@ -11,16 +11,19 @@
 
 ## 分级
 
+双判据：**APCA 目标（Lc）定档，WCAG 比值定门槛**，两者分开报告，缺一不能判 `pass`。
+
 | 条件 | 级别 |
 |---|---|
-| `ratio ≥ target` | `pass` |
-| `floor ≤ ratio < target` | `warn` |
+| Lc ≥ 目标 ∧ `ratio ≥ floor` | `pass` |
+| `floor ≤ ratio < need`，或 Lc 未达目标但已过门槛 | `warn` |
 | `ratio < floor` | `deviation` |
 | 未知底 | `unverified` |
 
+- 目标按 15 的倍数取档：主文字 90 / 次文字 75 / 辅助文字 60 / 强边界 45 / 控件线 30 / 结构线 15。
+- 门槛：主 / 次文字 4.5（默认按 AAA 7:1 反解）、辅助文字 3.0、大字与图元 3.0、禁用 2.0。
 - `deviation` 只报告，不阻断。
 - 例外登记：配对 / 理由 / 负责人 / 复核日期；到期回到 `warn`。
-- APCA 只做 `info`，不作门槛。
 
 ## 边界
 
