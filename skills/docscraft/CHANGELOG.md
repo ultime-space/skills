@@ -60,7 +60,7 @@
 
 - 文档编号修复：`docs/` 拆子目录时沿用的平铺时代全局序号改为**目录内连续编号**——rules 00–04（05-rule-types→03、06-doc-safety→04）、contracts 00–01（03-ai-context→00、08-checklist→01）、guides 00–01（04-drift-guards→00、06-adr→01）；SKILL / README / prompts / 正文互链与结构测试同步更新。历史 CHANGELOG 条目保留旧路径不改写。
 - 打包补齐：`files` 增 `CONTRIBUTING.md` / `SECURITY.md`；新增根级发布配套与两份包内文件（贡献流程 / 漏洞与密钥报告）。
-- `author` 统一为 `Ultime contributors`（与 LICENSE 版权行一致）。
+- `author` 与 LICENSE 版权行统一。
 - README 结构树补 `scripts/`（release-check），结尾补「贡献与安全」节。
 
 ## 0.3.0 - 2026-10-28
