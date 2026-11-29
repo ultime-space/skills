@@ -23,7 +23,7 @@ description: 面向 JS/TS 仓库的文档组织与 AI 上下文治理（Docscraf
 |---|---|
 | `docs/rules/` | 原则、分层、文档类型、规则类型 |
 | `docs/contracts/` | AI 入口契约、交付前清单 |
-| `docs/guides/` | 防漂移、ADR |
+| `docs/guides/` | 防漂移、ADR、图表 |
 | `docs/glossary.md` | 术语表 |
 
 ## 读法（按任务路由）
@@ -33,6 +33,7 @@ description: 面向 JS/TS 仓库的文档组织与 AI 上下文治理（Docscraf
 | 审计现有文档 | `docs/rules/00-principles.md` + `docs/rules/01-layers.md` + `scenarios/audit-docs.md` | 只读报告 |
 | 重整文档结构 | `docs/rules/01-layers.md` + `scenarios/reorganize-docs.md` | 迁移计划；确认后执行 |
 | 写 ADR / 决策记录 | `docs/guides/01-adr.md` + `scenarios/write-adr.md` | ADR |
+| 画图表 / 示意图 | `docs/guides/02-diagrams.md` | 选型、写法与读法修订建议 |
 | 治理规则 / 红线 | `docs/rules/03-rule-types.md` + `scenarios/review-rules.md` | 规则清单 / 到期表 |
 | 文档类型速查 | `docs/rules/02-doc-types.md` | 类型映射 |
 | 文档安全 / 引用与版权 | `docs/rules/04-doc-safety.md` + `docs/contracts/01-checklist.md` | 检查清单 / 处置建议 |
