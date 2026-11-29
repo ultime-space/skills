@@ -767,12 +767,16 @@ function formatReport(meta, findings, ignored, expired, gates) {
   }
 
   if (!findings.length) {
-    lines.push('✓ 未发现边界问题。')
+    lines.push(`✓ 未发现边界问题（本次只跑 ${meta.rules.join(' / ')}；没命中不等于合规）。`)
   } else {
     lines.push('## Findings', '', '| Rule | Severity | File | Line | Message |', '|---|---|---|---|---|')
     for (const finding of findings) {
       lines.push(row(finding))
     }
+    lines.push(
+      '',
+      '> 有意忽略的错误处理（解析回退、回滚兜底之类）用配置 `ignore` 单点登记（rule / file / reason / expires），存量问题用 `--baseline`；不要靠改代码绕过检查。',
+    )
   }
 
   if (ignored.length) {

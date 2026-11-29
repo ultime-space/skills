@@ -158,7 +158,7 @@ const RULE_LIMITATIONS = {
   A17: ['text-level import matching; runtime resolution is approximated'],
   A21: ['pattern-based; no language analysis'],
   A2: ['package.json + import text matching'],
-  A11: ['filename/header heuristics'],
+  A11: ['filename + build-output location; generated files outside dist/build/generated need an explicit marker to be recognised'],
 }
 
 function snapshotCoverage(coverage, files, pack) {
@@ -332,6 +332,9 @@ function checkPackage(pkg, manifest, workspaceNames, isExcluded = () => false, c
   for (const file of collectGeneratedCandidates(pkg).filter((file) => !isExcluded(file))) {
     const text = read(file)
     if (text == null || hasGeneratedMarker(text)) continue
+    // 文件名只算「疑似」：手写的 tokens.ts（例如 checks 里的一条规则）会被误判成生成物，
+    // 再要一份位置证据——落在构建输出目录才判。
+    if (isNameOnlyCandidate(file) && !looksGenerated(file)) continue
     findings.push(
       withBase({
         rule: 'A11',
@@ -526,10 +529,23 @@ function collectImports(text) {
 function isGeneratedCandidate(file) {
   const base = path.basename(file)
   if (/\.generated\.[^.]+$/.test(base)) return true
-  if (/^tokens\.(css|js|ts)$/.test(base) || /^tokens\..*\.json$/.test(base)) {
+  if (isNameOnlyCandidate(file)) {
     return true
   }
   return file.split(path.sep).includes('generated') && GENERATED_EXTENSIONS.has(path.extname(base))
+}
+
+/** 只凭文件名认出来的候选：可能是生成物，也可能是同名手写文件。 */
+function isNameOnlyCandidate(file) {
+  const base = path.basename(file)
+  return /^tokens\.(css|js|ts)$/.test(base) || /^tokens\..*\.json$/.test(base)
+}
+
+const BUILD_OUTPUT_DIR = /(^|[/\\])(dist|build|out|generated|\.output)([/\\]|$)/
+
+/** 第二证据：位于构建输出目录。手写的同名文件（如 checks 规则 tokens.ts）不在其中，不判。 */
+function looksGenerated(file) {
+  return BUILD_OUTPUT_DIR.test(file)
 }
 
 function hasGeneratedMarker(text) {

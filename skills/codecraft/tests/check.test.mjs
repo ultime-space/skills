@@ -512,3 +512,33 @@ void test('exclude: library pack skips generated candidates and package docs', (
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+void test('library A11: hand-written tokens.ts is not a generated file', () => {
+  const root = tempRoot()
+  try {
+    write(root, 'packages/core/package.json', JSON.stringify({ name: '@x/core' }))
+    write(root, 'packages/core/src/checks/tokens.ts', "import { extname } from 'node:path'\nexport const rule = extname\n")
+
+    const result = check(root, { pack: 'library' })
+    const findings = result.findings.filter((finding) => finding.rule === 'A11')
+
+    assert.equal(findings.length, 0)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+void test('library A11: name-only candidate outside build output is not flagged', () => {
+  const root = tempRoot()
+  try {
+    write(root, 'packages/core/package.json', JSON.stringify({ name: '@x/core' }))
+    write(root, 'packages/core/tokens.css', 'body { color: red }\n')
+
+    const result = check(root, { pack: 'library' })
+    const findings = result.findings.filter((finding) => finding.rule === 'A11')
+
+    assert.equal(findings.length, 0)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
