@@ -106,25 +106,41 @@ const EMPTY_PROMISE_CATCH = new RegExp(
   'g',
 )
 
+/** 空 catch 但体内只有注释：作者已写明「为什么不处理」。 */
+const DOCUMENTED_EMPTY_CATCH = /catch\s*(?:\([^)]*\))?\s*\{\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)\s*)+\}/g
+
 function scanSilentFailures(text, file, root) {
   const findings = []
-  const source = stripComments(text)
+  // 注入到产物里的内联 <script> 是字符串字面量，不是源文件的控制流：先掩掉再扫，
+  // 否则 boot 脚本里的 `catch (e) {}` 会一直报成静默失败。
+  const source = stripComments(text).replace(/<script[\s\S]*?<\/script>/g, maskComment)
+  // 空 catch 但体内只有注释 = 作者已经写清「为什么不处理」，不算静默失败。
+  // 不这样做的话，注释被 strip 掉后看起来就是空 catch，规则会逼人把说明删掉。
+  const documented = new Set()
+  for (const match of text.matchAll(DOCUMENTED_EMPTY_CATCH)) {
+    documented.add(lineAt(text, match.index ?? 0))
+  }
   for (const match of source.matchAll(EMPTY_CATCH)) {
     if (match[1].trim()) continue
+    const line = lineAt(source, match.index ?? 0)
+    if (documented.has(line)) continue
     findings.push({
       rule: 'A6',
       severity: 'warn',
       file: path.relative(root, file),
-      line: lineAt(source, match.index ?? 0),
+      line,
       message: 'empty catch swallows failures; return a Result or handle the error (A6)',
     })
   }
   for (const match of source.matchAll(EMPTY_PROMISE_CATCH)) {
+    const line = lineAt(source, match.index ?? 0)
+    // `.catch(() => { /* 忽略 */ })` 同理：注释写在 catch 那一行或紧随其后，就是声明过意图。
+    if (hasIntentComment(text, line)) continue
     findings.push({
       rule: 'A6',
       severity: 'warn',
       file: path.relative(root, file),
-      line: lineAt(source, match.index ?? 0),
+      line,
       message: 'promise catch handler silently discards the failure; return a Result or handle the error (A6)',
     })
   }
@@ -154,7 +170,10 @@ function createCoverage() {
 }
 
 const RULE_LIMITATIONS = {
-  A6: ['text-level; dynamic handlers and rejections without .catch are not detected'],
+  A6: [
+    'text-level; dynamic handlers and rejections without .catch are not detected',
+    'inline <script> strings and catches that carry an explanatory comment are exempt',
+  ],
   A17: ['text-level import matching; runtime resolution is approximated'],
   A21: ['pattern-based; no language analysis'],
   A2: ['package.json + import text matching'],
@@ -810,6 +829,18 @@ function stripComments(text) {
 /** 用等长空白替换注释，保留换行，避免行号漂移。 */
 function maskComment(match) {
   return match.replace(/[^\n]/g, ' ')
+}
+
+
+/** catch 那一行或接下来两行里有注释：作者已写明为什么不处理。 */
+function hasIntentComment(text, line) {
+  const lines = text.split('\n')
+  const start = Math.max(0, line - 1)
+  const end = Math.min(lines.length, line + 2)
+  for (let i = start; i < end; i++) {
+    if (/\/\/|\/\*/.test(lines[i])) return true
+  }
+  return false
 }
 
 function lineAt(text, index) {

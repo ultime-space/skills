@@ -61,7 +61,7 @@ gate 失败判定：**退出码非 0 或 `threshold` 条件为真**；作用域�
 | Rule | Pack | 检查 |
 |---|---|---|
 | A2 | library / design-system | 包不 import apps；相对路径不逃逸；workspace 依赖必须声明 |
-| A6 | all | 空 catch / 静默 Promise handler（文本级；`.catch(() => {})` 等空 handler、仅注释、仅返回 `null` / `undefined` / `{}`；注释不构成豁免） |
+| A6 | all | 空 catch / 静默 Promise handler（文本级；`.catch(() => {})` 等空 handler、仅返回 `null` / `undefined` / `{}`；**写了注释说明为什么不处理的算已声明，不报**；注入产物的内联 `<script>` 字符串不扫） |
 | A11 | library / design-system | 生成物必须有“勿手改 / 派生”标记 |
 | A17 | app | **所有内部文件**不 import `external/` / `generated/`（Wrapper / API / adapters 目录与 `allowedImporters` 放行）；生成类型按文件头（`本文件由…生成` / `勿手改` / `@generated`）自动识别；自定义路径用 `boundaries` 补充 |
 | A21 | all | 高置信密钥模式（私钥 / AWS / 阿里云 `LTAI` / GitHub / Slack / API key）；配置与后端源码中的明文 `password` / `secret` / `apiKey` / `accessKey` 赋值；环境变量引用与占位符不报。密钥 findings 带 `critical: true`（报告置顶，不可 ignore 豁免、不收录进 baseline），severity 仍为 `warn`——阻断只随 `--ci` |

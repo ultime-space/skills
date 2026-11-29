@@ -123,7 +123,6 @@ void test('A6: empty promise catch handlers are reported; handled ones are not',
       '.catch(() => null)',
       '.catch(() => ({}))',
       '.catch(() => undefined)',
-      '.catch(() => { /* ignore rotation errors */ })',
       '.catch(function () {})',
       '.catch(async () => {})',
     ]
@@ -133,6 +132,9 @@ void test('A6: empty promise catch handlers are reported; handled ones are not',
     write(root, 'src/pages/handled.ts', 'run().catch((error) => report(error))\n')
     write(root, 'src/pages/named.ts', 'run().catch(handleError)\n')
     write(root, 'src/pages/logged.ts', 'run().catch((error) => log(error))\n')
+
+    // 写了注释说明意图的不算静默：注释就是「为什么不处理」的正文。
+    write(root, 'src/pages/documented.ts', 'run().catch(() => { /* 取消无后续动作 */ })\n')
 
     const result = check(root)
     const findings = result.findings.filter((finding) => finding.rule === 'A6')
