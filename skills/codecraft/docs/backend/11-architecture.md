@@ -7,14 +7,8 @@
 
 ## 1. 请求链路
 
-```text
-HTTP → Route → Validation → Controller → Service → Repository → DB
-                                      ├→ Wrapper（外部 API）
-                                      ├→ Job / Queue（异步）
-                                      ├→ Cache
-                                      └→ Auth / Policy
-```
-
+- 主链路：HTTP → Route → Validation → Controller → Service → Repository → DB。
+- Service 只对以下协作者扇出：Wrapper（外部 API）、Job / Queue（异步）、Cache、Auth / Policy。
 - 每一环只做自己的事：Route / Controller 不写业务，Validation 不做业务，Service 不碰 HTTP 与 SQL，Repository 不写业务。
 - 链路可以合并实现（如 handler 文件），但**职责不能合并**。
 - 跨环调用只走下一环，不反向 import；Controller 不直接调 Repository。
