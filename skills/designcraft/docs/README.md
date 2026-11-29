@@ -1,7 +1,7 @@
 # Designcraft 文档
 
 > 定位：面向 AI 的设计知识索引：五层知识 + 场景 / 输出 / 模板的路由入口。
-> 状态：现行（1.0.x）；版本与变更见 [CHANGELOG](../CHANGELOG.md)。
+> 状态：现行（1.1.x）；版本与变更见 [CHANGELOG](../CHANGELOG.md)。
 > 关系：入口见 [SKILL](../SKILL.md)；用法见 [USAGE](./USAGE.md)；维护与同步口径见 [CONTRIBUTING](../CONTRIBUTING.md)。
 
 ## 索引
