@@ -21,6 +21,7 @@ const REQUIRED = [
   'docs/contracts/01-checklist.md',
   'docs/guides/00-drift-guards.md',
   'docs/guides/01-adr.md',
+  'docs/guides/02-diagrams.md',
   'docs/glossary.md',
   'scenarios/audit-docs.md',
   'scenarios/reorganize-docs.md',
@@ -130,4 +131,14 @@ void test('checklist covers every drift type', () => {
   const ids = [...matrix.matchAll(/^\|\s*(D\d+)\s*\|/gm)].map((match) => match[1])
   assert.equal(ids.length, 13, `expected D1–D13, got ${ids.length}`)
   assert.equal(new Set(ids).size, ids.length, 'checklist IDs must be unique')
+})
+
+void test('diagrams guide keeps the selection table and reading rules', () => {
+  const text = read('docs/guides/02-diagrams.md')
+
+  for (const term of ['选型', '读法', 'Mermaid', '嵌套列表', '箭头语义', '图下第一句']) {
+    assert.ok(text.includes(term), `02-diagrams.md misses ${term}`)
+  }
+  // 口径本身要自洽：这份指南自己不用框线字符拼示意图。
+  assert.ok(!/[├└│]─/.test(text), '02-diagrams.md must not draw box-character figures')
 })

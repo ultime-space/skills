@@ -51,6 +51,13 @@ npx skills add ultime-space/skills --skill docscraft
 重点：事实 / 约束 / 判断分类、owner 与复核日期、入口是否只做索引。
 ```
 
+**画图表 / 修示意图**
+
+```text
+用 Docscraft 按 docs/guides/02-diagrams.md 把这一节的示意图改掉，读法写在图下第一句。
+范围：<文件或小节>；只改表达形式，不改结论与文档结构。
+```
+
 **交付前自检**
 
 ```text
@@ -93,7 +100,8 @@ docscraft/
 │   │   └── 01-checklist.md
 │   ├── guides/
 │   │   ├── 00-drift-guards.md
-│   │   └── 01-adr.md
+│   │   ├── 01-adr.md
+│   │   └── 02-diagrams.md
 │   └── glossary.md
 ├── scenarios/
 │   ├── audit-docs.md
