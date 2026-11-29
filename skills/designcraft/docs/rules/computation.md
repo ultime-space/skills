@@ -1,6 +1,6 @@
-<!-- 生成文件，勿手改：由 sync-design-docs.mjs 同步。修改真源后重跑同步。 -->
-> 适用：本文件是设计知识投影；维度取值、公式与判据以设计系统 spec 真源为准。
-> 生成：勿手改；源 spec/computation.md（设计系统同层文档）。
+<!-- 生成文件，勿手改：由知识同步脚本从上游设计知识生成。 -->
+> 适用：本文件是设计知识投影；维度取值、公式与判据以包内规则正文为准。
+> 生成：勿手改；修改上游真源后重跑同步。
 
 ## 一、为什么要分三类
 
@@ -19,10 +19,10 @@
 | 问什么 | 落到 |
 |---|---|
 | 公式只算出一个维度的档位 / 角色？ | 该维度正文的「属性结构」节内，与值写在一起 |
-| 公式被两个以上维度引用，或定义了共用目标？ | `spec/invariants.md` 的目标总表，维度只引用 |
-| 公式对应 core 的一个导出函数或合同检查？ | 在本文件 §三 登记一行：真源锚点 + 实现 + 检查 ID |
-| 这是一条「为什么用这种数」的主张？ | `design-philosophy.md` 的元判据 / 原则，不在语言层复制 |
-| 这是某个产品的具体 seed 值或配置？ | 产物文档（`docs/core/usage.md`、`tools.md`），不进设计文档 |
+| 公式被两个以上维度引用，或定义了共用目标？ | `rules/invariants.md` 的目标总表，维度只引用 |
+| 公式对应实现层的一个导出函数或合同检查？ | 在本文件 §三 登记一行：真源锚点 + 实现 + 检查 ID |
+| 这是一条「为什么用这种数」的主张？ | `设计哲学` 的元判据 / 原则，不在语言层复制 |
+| 这是某个产品的具体 seed 值或配置？ | 产物文档（seed 与工具说明），不进设计文档 |
 
 **公式条目的写法**（写在维度正文里，本文件不复制）：
 
@@ -37,26 +37,26 @@
 
 ## 三、公式索引（开发入口）
 
-一行一条公式；**真源**列指向维度正文的公式，**实现**列指向 core 导出，**检查**列是合同检查 ID。任何一条改动按「先改真源 → 同步实现 → 重跑检查」的顺序，不在本文件改数值。
+一行一条公式；**真源**列指向维度正文的公式，**实现**列指向实现层导出，**检查**列是合同检查 ID。任何一条改动按「先改真源 → 同步实现 → 重跑检查」的顺序，不在本文件改数值。
 
-| 公式 / 派生 | 回答什么 | 设计语言真源 | core 实现 | 合同检查 |
+| 公式 / 派生 | 回答什么 | 设计语言真源 | 实现侧 | 合同检查 |
 |---|---|---|---|---|
-| 对比度反解（APCA Lc 目标 → sRGB） | 前景墨取到什么值 | [color §4.1–4.2](../language/color.md#41-颜色空间与评价尺度) | `solveLightnessOnLight` / `solveLightnessOnDark` / `solveToneAgainst`（`model/color/math.ts`） | 报告类，见 color §4.7 |
-| alpha / 覆盖率反解 | 半透明叠色取多少 | [color §4.3](../language/color.md#43-中性色与表面) | `solveAlpha` / `solveCoverage` | — |
-| 中性色阶与画布明度曲线 | 中性档怎么派生 | [color §4.3](../language/color.md#43-中性色与表面) | `neutralRamps` / `solveCanvasTone` / `ladderCurve` | — |
-| 面阶 `浅 = 白极 ÷ 1.125^n` / `深 = 黑极 × 1.125^n` | 面阶明度怎么取 | [surface §7.1](../language/surface.md#71-面--层级--填充--厚度) | `deriveColor`（`model/color/derive.ts`） | 报告类，见 surface §7.8 |
-| 圆角 `半径 = (n−1) × base` | 圆角档怎么派生 | [structure §6.5](../language/structure.md#65-圆角与同心嵌套) | `deriveSkeleton`（`model/skeleton.ts`） | `radius-derive` |
-| 间距 / 尺寸 / 字阶 / 行高 / 字距档 | 几何与文字档怎么取 | [structure §6.2–6.3](../language/structure.md#62-间距与基座) · [text §5.1](../language/text.md#51-字号与标题语义) | `deriveSkeleton` | `space-monotonic` · `size-monotonic` · `type-steps` · `type-line-height` · `type-letter-spacing` |
-| 阴影几何 `halo_n = 8 × 2^(n−1)`、`offset = halo / 4` | 投影几何怎么取 | [light-shadow §8.2](../language/light-shadow.md#82-场景质感--方向) | `deriveLight` / `solveLight`（`model/light.ts`） | `shadow-levels` |
-| 环境遮蔽四档（单层、`offset = 0`） | 遮蔽档怎么取 | [light-shadow §8.3](../language/light-shadow.md#83-框架--浮层环境光遮蔽) | `deriveLight` | `occlusion-levels` |
-| 时长 `duration = unit × n`、循环 / 延迟等比 | 四轴的时间值怎么取 | [motion §9.2](../language/motion.md#92-四条轴) | `deriveMotion`（`model/motion.ts`） | `duration-derive` · `duration-floor` · `loop-derive` · `delay-derive` |
-| 曲线族 `cubic-bezier(t,…)`，`t = 0.42` | 三条曲线怎么由一个参数派生 | [motion §9.2](../language/motion.md#92-四条轴) | `easingFamily`（`model/motion.ts`） | `easing-family` · `easing-mirror` · `easing-t` |
-| stagger `50ms × index` | 编排延迟怎么取 | [motion §9.4](../language/motion.md#94-编排语言) | `deriveMotion` | `delay-derive` |
+| 对比度反解（APCA Lc 目标 → sRGB） | 前景墨取到什么值 | [color §4.1–4.2](../language/color.md#41-颜色空间与评价尺度) | 实现侧派生 | 报告类，见 color §4.7 |
+| alpha / 覆盖率反解 | 半透明叠色取多少 | [color §4.3](../language/color.md#43-中性色与表面) | 实现侧派生 | — |
+| 中性轴与 tint 偏色 | 中性墨与偏色怎么取 | [color §4.3](../language/color.md#43-中性色与表面) | 实现侧派生 | — |
+| 面阶 `浅 = 白极 ÷ 1.125^n` / `深 = 黑极 × 1.125^n` | 面阶明度怎么取 | [surface §7.1](../language/surface.md#71-面--层级--填充--厚度) | 实现侧派生 | 报告类，见 surface §7.8 |
+| 圆角 `半径 = (n−1) × base` | 圆角档怎么派生 | [structure §6.5](../language/structure.md#65-圆角与同心嵌套) | 实现侧派生 | `radius-derive` |
+| 间距 / 尺寸 / 字阶 / 行高 / 字距档 | 几何与文字档怎么取 | [structure §6.2–6.3](../language/structure.md#62-间距与基座) · [text §5.1](../language/text.md#51-字号与标题语义) | 实现侧派生 | `space-monotonic` · `size-monotonic` · `type-steps` · `type-line-height` · `type-letter-spacing` |
+| 阴影几何 `halo_n = 8 × 2^(n−1)`、`offset = halo / 4` | 投影几何怎么取 | [light-shadow §8.2](../language/light-shadow.md#82-场景质感--方向) | 实现侧派生 | `shadow-levels` |
+| 环境遮蔽四档（单层、`offset = 0`） | 遮蔽档怎么取 | [light-shadow §8.3](../language/light-shadow.md#83-框架--浮层环境光遮蔽) | 实现侧派生 | `occlusion-levels` |
+| 时长 `duration = unit × n`、循环 / 延迟等比 | 四轴的时间值怎么取 | [motion §9.2](../language/motion.md#92-四条轴) | 实现侧派生 | `duration-derive` · `duration-floor` · `loop-derive` · `delay-derive` |
+| 曲线族 `cubic-bezier(t,…)`，`t = 0.42` | 三条曲线怎么由一个参数派生 | [motion §9.2](../language/motion.md#92-四条轴) | 实现侧派生 | `easing-family` · `easing-mirror` · `easing-t` |
+| stagger `50ms × index` | 编排延迟怎么取 | [motion §9.4](../language/motion.md#94-编排语言) | 实现侧派生 | `delay-derive` |
 | 同心 `内半径 = 外半径 − 内衬`、内容避让 `0.3 × 外半径` | 嵌套圆角怎么取 | [structure §6.5](../language/structure.md#65-圆角与同心嵌套) | 无自动派生；按条件人检 | 人检，见 structure §6.7 |
-| 状态叠墨固定梯度（浅 8 / 12 / 10 / 4%、深 6 / 10 / 8 / 3%） | 状态覆盖怎么取 | [color §4.4.3](../language/color.md#443-状态色派生) | （3.0 重建）叠墨覆盖层 | 报告类，见 color §4.9 |
-| 色轴 10 档（CIE L\* 曲线 + tint 偏色） | 色轴怎么派生 | [color §4.2.6](../language/color.md#426-色轴值域与派生函数) | （3.0 重建）轴派生函数 | — |
+| 状态叠墨固定梯度（浅 8 / 12 / 10 / 4%、深 6 / 10 / 8 / 3%） | 状态覆盖怎么取 | [color §4.4.3](../language/color.md#443-状态色派生) | 实现侧派生 | `stateOverlayRule`（报告类） |
+| 色轴 10 档（CIE L\* 曲线 + tint 偏色） | 色轴怎么派生 | [color §4.2.6](../language/color.md#426-色轴值域与派生函数) | 实现侧派生 | — |
 
-> 表中「真源」永远指向设计语言；「实现」指向 core；「检查」是合同 ID。三者不一致按漂移处理：先改设计语言，再改 core，最后重跑 `pnpm core:check` 与 `pnpm core:test`。core 的函数签名与用法见 `core/api`，seed 与产物见 `core/usage`。
+> 表中「真源」永远指向设计语言；「实现」指向实现层；「检查」是合同 ID。三者不一致按漂移处理：先改设计语言，再改实现层，最后重跑实现侧检查。实现层的函数签名与用法见 `实现文档`。
 
 ## 四、数学取向（我们的数学美感）
 
@@ -77,6 +77,6 @@
 
 ## 五、与工程规范的边界
 
-- 本文件是设计侧的**计算合同**：公式去哪查、谁实现、怎么验；不是 core 的实现说明，不写函数体、参数表或 build 步骤。
-- core 的 API、seed、产物格式归 `core` 与 `engineering`；两边不互相复制正文。
-- DTCG 是 core 的导出能力（`core/usage` §4.2），不是设计语言的内容。
+- 本文件是设计侧的**计算合同**：公式去哪查、谁实现、怎么验；不是实现说明，不写函数体、参数表或 build 步骤。
+- 实现层的 API、seed、产物格式归实现文档与工程规范；两边不互相复制正文。
+- DTCG 是实现层的导出能力（`实现文档` §4.2），不是设计语言的内容。
