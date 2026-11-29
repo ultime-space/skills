@@ -119,7 +119,7 @@
 
 **outline 是基线，border 是风格**
 
-- 推荐：所有可 Tab 控件在 `:focus-visible` 下都保留 `outline`（2px + `outline-offset`）；`border`、底边、阴影、填充可以随风格变化，但不得替代 `outline`。复合控件把焦点放在操作件（如滑块 thumb）上；无法画 `outline` 的伪元素用同宽同色的贴边环，并在组件注释里登记为例外。
+- 推荐：所有可 Tab 控件在 `:focus-visible` 下都保留 `outline`；焦点环的宽度 / 偏移跟随浏览器默认，具体几何与样式归组件与风格层，core 不发焦点环 token。`border`、底边、阴影、填充可以随风格变化，但不得替代 `outline`。复合控件把焦点放在操作件（如滑块 thumb）上；无法画 `outline` 的伪元素用同宽同色的贴边环，并在组件注释里登记为例外。
 - 反例 / 风险：用 `outline: none` + box-shadow 环替代焦点；不同组件各用一套宽度 / 距离，键盘用户看到三种焦点几何。
 
 **强制颜色模式下不要抹掉 `outline`**

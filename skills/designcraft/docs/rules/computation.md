@@ -53,7 +53,8 @@
 | 曲线族 `cubic-bezier(t,…)`，`t = 0.42` | 三条曲线怎么由一个参数派生 | [motion §9.2](../language/motion.md#92-四条轴) | `easingFamily`（`model/motion.ts`） | `easing-family` · `easing-mirror` · `easing-t` |
 | stagger `50ms × index` | 编排延迟怎么取 | [motion §9.4](../language/motion.md#94-编排语言) | `deriveMotion` | `delay-derive` |
 | 同心 `内半径 = 外半径 − 内衬`、内容避让 `0.3 × 外半径` | 嵌套圆角怎么取 | [structure §6.5](../language/structure.md#65-圆角与同心嵌套) | 无自动派生；按条件人检 | 人检，见 structure §6.7 |
-| 状态叠墨 `hover 1.08 / pressed 1.12 / disabled 1.03` | 状态覆盖怎么取 | [color §4.4.3](../language/color.md#443-状态色派生) | `deriveColor` | 报告类，见 color §4.9 |
+| 状态叠墨固定梯度（浅 8 / 12 / 10 / 4%、深 6 / 10 / 8 / 3%） | 状态覆盖怎么取 | [color §4.4.3](../language/color.md#443-状态色派生) | （3.0 重建）叠墨覆盖层 | 报告类，见 color §4.9 |
+| 色轴 10 档（CIE L\* 曲线 + tint 偏色） | 色轴怎么派生 | [color §4.2.6](../language/color.md#426-色轴值域与派生函数) | （3.0 重建）轴派生函数 | — |
 
 > 表中「真源」永远指向设计语言；「实现」指向 core；「检查」是合同 ID。三者不一致按漂移处理：先改设计语言，再改 core，最后重跑 `pnpm core:check` 与 `pnpm core:test`。core 的函数签名与用法见 `core/api`，seed 与产物见 `core/usage`。
 
