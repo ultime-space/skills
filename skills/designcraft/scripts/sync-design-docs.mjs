@@ -160,6 +160,8 @@ const NEUTRALIZE = [
   ['为 实现层', '为实现层'],
   ['约束 实现层', '约束实现层'],
   ['实现层/ ', '实现层 / '],
+  ['；3.0 起为唯一对比判据', '；为唯一对比判据'],
+  ['已于 3.0 退役，不再作为目标或依赖', '已退役，不再作为目标或依赖'],
 ]
 
 /** 公式索引的「实现」列只保留实现侧能力，不公开函数名与模块路径。 */
@@ -172,6 +174,9 @@ function sanitizeComputation(text) {
       if (cells.length !== 7) return line
       if (/`model\/|`[a-zA-Z][a-zA-Z0-9]*`|derive[A-Z]|solve[A-Z]|easingFamily|neutralAxisPath/.test(cells[4])) {
         cells[4] = ' 实现侧派生 '
+      }
+      if (/`[^`]*\d+\.\d+[^`]*`\s*测试/.test(cells[5])) {
+        cells[5] = ' 实现侧测试 '
       }
       return cells.join('|')
     })
