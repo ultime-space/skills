@@ -415,7 +415,7 @@ void test('project-types.md separates platform limits from experience', () => {
 void test('color projection keeps the current targets and drops stale claims', () => {
   const color = read('docs/language/color.md')
 
-  for (const target of ['15', '30', '45', '90', '75', '60', '3.0', '4.5']) {
+  for (const target of ['1.16', '1.45', '3.0', '4.5', '7', 'target', 'gate']) {
     assert.ok(color.includes(target), `color.md misses target ${target}`)
   }
   // 真源会在「info 退役」「不再用 X」这类否定句里提到旧值，故只断言新合同存在。
@@ -427,7 +427,7 @@ void test('color projection keeps the current targets and drops stale claims', (
 
 void test('authored layers carry no retired contrast targets', () => {
   // 场景 / 模板 / README 不同步自设计系统，取值要人工跟；这条把「跟丢了」变成红灯。
-  const RETIRED = ['7.2', '1.16', '1.45', 'isOpen']
+  const RETIRED = ['7.2', 'isOpen', 'apca-w3', '15 Lc', '30 Lc', '45 Lc', '60 Lc', '75 Lc', '90 Lc']
   const files = [
     'README.md',
     'SKILL.md',

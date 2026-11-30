@@ -13,8 +13,8 @@
 > 规范写「目标 / 公式 / 关系」，不写「某次配置的结果」。实现覆盖度由各产物自己维护。
 ## 附录 B 外部标准与出处
 
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)：对比度、非文本对比、重排、文字间距、焦点、目标尺寸、错误、状态消息。
-- [APCA / SAPC（apca-w3 0.1.9）](https://www.npmjs.com/package/apca-w3)：感知对比 Lc；本项目只取官方 W3 常数与 `loBoWoffset` 口径作设计目标。
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)：对比度、非文本对比、重排、文字间距、焦点、目标尺寸、错误、状态消息；为唯一对比判据。
+- APCA / SAPC（`apca-w3`）：已退役，不再作为目标或依赖；历史研究见 明度感知。
 - [CIE 1976 L\*](https://en.wikipedia.org/wiki/CIELAB_color_space)：语义实心面的浅深切换中点与 ±7 偏移；只作明度定位，不作对比度判断。
 - [CSS Color 4](https://www.w3.org/TR/css-color-4/)：OKLCH / oklab / 色域。
 - [MDN](https://developer.mozilla.org/)：`font-weight`、`forced-colors`、`color-mix`、`focus-visible`、容器查询、`aria-disabled` 等。
