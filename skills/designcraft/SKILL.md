@@ -46,7 +46,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | 动效 / 反馈 | `docs/language/motion.md` + `scenarios/review-motion.md` | 评审报告 |
 | 交互状态 | `docs/rules/states.md` + `scenarios/review-states.md` | 评审报告 |
 | 数据 / 图形 / 内容 | `docs/language/color.md` + `docs/language/typesetting.md` + `scenarios/review-content.md` | 评审报告 |
-| 构图 / 场景 | `docs/experience/composition.md` + `scenarios/review-critique.md` | 评审 / 批评报告 |
+| 构图 / 场景 / 视觉不适定位 | `docs/experience/composition.md` + `scenarios/review-critique.md` | 评审 / 批评报告 |
 | 光学对齐 / 图标与文字 / 圆角容器 | `docs/experience/composition.md` + `docs/language/typesetting.md` | 对齐判断与修正建议 |
 | 项目类型 / 页面角色倾向（Audit / Plan） | `docs/practice/project-types.md` | 类型与角色对照 + 倾向与不适用项 |
 | 结构方案（已有页面换排法） | `docs/practice/patterns.md` + `scenarios/refine.md` | 方案集 |
