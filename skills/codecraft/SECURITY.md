@@ -1,7 +1,7 @@
 # Security Policy（安全策略）
 
 > 定位：漏洞与凭据泄露的报告方式；不在这里披露细节。
-> 状态：现行（2026-10）。
+> 状态：现行。
 > 关系：文档安全边界见 `docs/shared/00-constitution.md` §3.6；AI 约束见 `docs/shared/02-ai-contract.md`。
 
 ## 报告
@@ -21,7 +21,7 @@
 - 本包是静态规则与 CLI，不执行网络请求；主要风险是密钥 / 隐私被写进规则、示例或报告。
 - 依赖漏洞按 `npm audit` / 依赖升级处理，不在规则层重复实现。
 
-## 威胁模型（2026-11-03）
+## 威胁模型
 
 - **不可信仓库**：`check`、`audit` 与默认参数的 `plan` 只读扫描、不执行项目命令（2.0 起 `audit` 默认只跑静态规则）；gates 仅在显式 `--run-gates`（audit）/ `--with-gates`（plan）时执行。
 - **gate 是任意 shell**：`codecraft.config.json` 来自被审仓库，gates 等于仓库作者可执行的代码；只允许可信分支 / 受保护配置携带 gates。fork PR 不跑 `audit`。

@@ -1,6 +1,6 @@
 {
   "name": "@ultime/designcraft",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "面向设计系统的设计知识（Designcraft），作为可安装的 skill 包：原则、颜色、排版、空间与形状、布局、表面与光影、动效、状态、内容、构图、光学对齐、结构方案、项目类型与页面角色、感知质量、评审与风格。",
   "keywords": [
     "ai",
@@ -31,6 +31,7 @@
     "SKILL.md",
     "README.md",
     "docs",
+    "platforms",
     "scenarios",
     "prompts",
     "templates",
@@ -42,7 +43,8 @@
   ],
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
+    "test": "node scripts/check-knowledge.mjs && node --test tests/*.test.mjs",
+    "check:knowledge": "node scripts/check-knowledge.mjs",
     "sync:check": "node scripts/sync-design-docs.mjs --check",
     "release-check": "node scripts/release-check.mjs",
     "prepublishOnly": "npm test && npm run sync:check && npm run release-check"

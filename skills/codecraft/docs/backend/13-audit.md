@@ -1,6 +1,6 @@
 # 后端审计判定 v1
 
-> 2026-10-27 · v1
+> v1
 > 用途：A1–A21 在后端的判定方式与后端专项检查；报告结构、证据、优先级沿用 `docs/shared/08-audit-contract.md`。
 > 范围：JS/TS 后端；前端解释见 `docs/frontend/09-audit.md`。运行时差异记录在报告范围里，不改变角色划分。
 > 关系：规则见 `docs/shared/00-constitution.md`；族卡见 `docs/backend/10-family-cards.md`。

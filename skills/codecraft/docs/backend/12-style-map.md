@@ -1,6 +1,6 @@
 # 后端风格总图（一页）
 
-> 2026-10-27 · v1
+> v1
 > 范围：JS/TS 后端；框架、运行时与数据库只作实现示例。
 > 关系：族卡见 `docs/backend/10-family-cards.md`；方法与边界见 `docs/backend/11-architecture.md`。
 

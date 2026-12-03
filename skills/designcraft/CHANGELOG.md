@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-12-03
+
+- 知识分层：`docs/` 只放平台中立的抽象知识；新增 `platforms/web/` 承载 Web 实现、CSS 代码与反例，后续按同结构扩展其它平台。
+- 移除实现型投影 `rules/computation`、`guides/page-layout`、`guides/scaled-containers` 与风格调研摘要；设计公式与判断保留在 `docs/`，实现内容归 `platforms/web/`。
+- 新增 `check-knowledge` 门禁：`npm test` 同时校验抽象知识纯度、平台声明与包内链接。
+- README / SKILL / docs 索引改为用户可读的知识分层说明，移除生成链与长版本历史；版本历史统一由本文件维护。
+
 ## 1.1.4 - 2026-12-02
 
 - 构图原则表补「色彩」一条：按主 / 辅 / 点缀的序数关系检查用量，语义色不占点缀份额。

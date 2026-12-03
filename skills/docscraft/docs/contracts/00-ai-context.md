@@ -67,7 +67,7 @@ Skill 与文档都应该按需加载：
 
 ## SKILL.md 标准与预算
 
-`SKILL.md` 是 Agent Skills 开放标准的入口文件（Anthropic 2025-12 发布，2026-10 捐给 Linux 基金会 AAIF）。
+`SKILL.md` 是 Agent Skills 开放标准的入口文件（由 Anthropic 发起，后捐给 Linux 基金会 AAIF）。
 
 - **必填 frontmatter**：`name`（≤64 字符、小写连字符、与目录名一致）、`description`（≤1024 字符，写清「什么时候用」）。
 - **可选字段**：`license` / `compatibility` / `metadata` / `allowed-tools`。

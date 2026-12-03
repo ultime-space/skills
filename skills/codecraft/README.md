@@ -460,18 +460,18 @@ evals/        CLI eval fixtures + golden tasks（人工回归）
 - **monorepo 为什么被判成 app / library？** 有 `pages/`、`app/`、`manifest.json + pages.json`、Taro / uni-app / Vue CLI 标记、单页 Web 入口或嵌套应用时按 `app`；有 `packages/` 或 `src/` 时按 `library`；仍不确定就显式传 `--pack`。
 - **支持后端吗？** 支持，读 `docs/backend/` 一轨；后端轨不绑定运行时与框架，CLI 本身仍需 Node.js >= 22.18。后端审计按 `docs/backend/13-audit.md` 人工补齐，不把 CLI 的 `0 findings` 当通过。
 - **同一个仓库前后端都有，怎么审计？** 分两次跑：先说明端与目录（`client/` / `server/`），每次只读该端族卡与审计文件；不要在一次报告里混用两端判定。
-- **支持哪些文件？** A2 / A6 / A11 / A17 扫描 JS/TS 相关扩展名与 `package.json`；A21 额外扫描配置与后端源码（`.yml` / `.yaml` / `.env` / `.properties` / `.xml` / `.java` / `.kt` 等）里的明文密钥。其它语言仍不在检查范围。
+- **支持哪些文件？** A2 / A6 / A11 / A17 扫描 JS/TS 相关扩展名与 `package.json`；A21 额外扫描配置与后端源码（`.yml` / `.yaml` / `.env` / `.properties` / `.xml` / `.java` / `.kt` 等）里的明文密钥。检查语言范围是上述扩展名与配置文件。
 
-## 边界
+## 检查范围与限制
 
 - 静态检查是文本级：能覆盖高置信模式，可能漏报或误报；最终以项目门禁与 review 为准。
-- 结构规则（A2 / A6 / A11 / A17）只扫描 JS/TS 相关文件（`.ts` / `.tsx` / `.js` / `.jsx` / `.mjs` / `.cjs` / `.vue` / `.svelte`）与 `package.json`；A21 额外扫描配置与后端源码扩展名（见上），但只做密钥 / 内部路径模式匹配，不做语言级分析。
+- 结构规则（A2 / A6 / A11 / A17）只扫描 JS/TS 相关文件（`.ts` / `.tsx` / `.js` / `.jsx` / `.mjs` / `.cjs` / `.vue` / `.svelte`）与 `package.json`；A21 额外扫描配置与后端源码扩展名（见上），但只做密钥 / 内部路径模式匹配，检查深度为文本级。
 - 压缩 / 构建产物（≤3 行且存在 >1000 字符的单行）不参与 A2 / A6 / A11 / A17，避免与源码重复报同一问题；`dist` / `build` 等构建目录整体不扫描，A21 同样跳过（仅 `src/` 内的压缩文件会被 A21 扫描）。
 - A6 是文本级检查（零依赖约束）：`.catch(() => {})` 等空 handler、只含注释、只返回 `null` / `undefined` / `{}` 的高置信形态会报告；带参数的 handler、外部函数引用、未经 `.catch` 的 rejection 属已知漏报。try-catch 的注释不构成豁免——注释剥离后仍按空处理。
 - `.agents` / `.trae` / `.claude` / `.cursor` 等 agent 安装目录不扫描，避免把已安装 skill 的 fixture 当项目代码。
 - `--exclude` 是扫描级排除，不产生 findings；它不能替代 `ignore`（后者用于登记已发现问题的例外，且 A21 不可豁免）。
-- 不内置任何业务规则、框架约定或公司内部门禁。
-- 不读取、不上传代码；所有检查在本地完成。
+- 业务规则、框架约定与公司内部门禁由项目自己的配置和 gates 提供。
+- 所有检查在本地完成，代码不离开本机。
 
 ## 贡献与安全
 

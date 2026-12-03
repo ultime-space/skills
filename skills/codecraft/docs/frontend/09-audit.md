@@ -1,6 +1,6 @@
 # 前端审计判定 v1
 
-> 2026-10-27 · v1
+> v1
 > 用途：A1–A21 在前端的判定方式、静态边界与一致性检查。
 > 范围：JS/TS 前端；后端解释见 `docs/backend/13-audit.md`。
 > 关系：报告结构、判定口径、证据与优先级见 `docs/shared/08-audit-contract.md`；规则正文见 `docs/shared/00-constitution.md` 与 `docs/frontend/01-family-cards.md`。

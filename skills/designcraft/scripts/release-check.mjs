@@ -34,7 +34,7 @@ for (const heading of headings) {
 }
 
 const requiredFiles = ['SKILL.md', 'README.md', 'VERSION', 'CHANGELOG.md', 'LICENSE', 'CONTRIBUTING.md', 'SECURITY.md']
-const packagedDirs = ['docs', 'scenarios', 'prompts', 'templates']
+const packagedDirs = ['docs', 'platforms', 'scenarios', 'prompts', 'templates']
 /** 仓库开发目录：必须存在，但不进 npm 包。 */
 const repoDirs = ['evals', 'tests', 'scripts']
 

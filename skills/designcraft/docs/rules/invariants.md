@@ -1,10 +1,9 @@
-<!-- 生成文件，勿手改：由知识同步脚本从上游设计知识生成。 -->
-> 适用：本文件是设计知识投影；维度取值、公式与判据以包内规则正文为准。
-> 生成：勿手改；修改上游真源后重跑同步。
+<!-- 生成文件，勿手改。 -->
+> 适用：本文件是 Designcraft 的设计知识；取值、公式与判据以本包正文为准。
 
 ## 对比目标总表
 
-**官方只保留 WCAG 2.x**：target 是设计目标，gate 是允许的最低值。墨 7 / 4.5 / 3 / 2，线 1.16 / 1.45 / 3，族墨 7 / 4.5 / 3。
+**只保留 WCAG 2.x**：target 是设计目标，gate 是允许的最低值。墨 7 / 4.5 / 3 / 2，线 1.16 / 1.45 / 3，族墨 7 / 4.5 / 3。
 
 | 对象 | target | gate |
 |---|---|---|
@@ -22,7 +21,7 @@
 
 **使用规则**
 
-- target 是设计目标，gate 是可读性下限；官方产物低于 target 记 warn、低于 gate 记 deviation，业务自定义产物低于 gate 只记 warn。
+- target 是设计目标，gate 是可读性下限；默认取值低于 target 记 warn、低于 gate 记 deviation，自定义取值低于 gate 只记 warn。
 - 主 / 次文字按目标反解；辅助文字 3.0 用于大字号或非必要元信息，正文与普通文字仍以 4.5 gate 为准。
 - 目标是**最低值**：反解取「不小于 target 的第一格」，实测可以高于 target。
 - 目标值只在本文维护，章节正文只写「见本表」；WCAG 门槛按外部标准引用。
@@ -35,16 +34,16 @@
 |---|---|---|---|
 | rest | 默认 | 无交互 | — |
 | hover | 指针悬停 | 指针位置，不承载状态 | 覆盖层 |
-| pressed | `:active` | 按下 / 按压 | 覆盖层 |
-| focus | `:focus-visible` | 键盘焦点 | 焦点环 |
+| pressed | 按下 / 按压 | 按下反馈 | 覆盖层 |
+| focus | 键盘焦点 | 焦点位置 | 焦点环 |
 | selected | 数据态 | 选择结果 | 覆盖层 / 框内指示物 |
-| disabled | 原生 `disabled` / `aria-disabled` | 不可用 | 禁用墨 / 属性 |
+| disabled | 不可用 | 不可操作 | 禁用墨 / 语义 |
 | dragged | 拖拽中 | 拖拽预览 | 预览层，原位保留占位 |
 | drop-target | 可放置 | 放置目标 | 描边 / 覆盖层 |
 
 **使用规则**
 
-- 设计语言统一用 `pressed` 指「按下」，代码里的伪类是 `:active`；不再用 `active` 作为状态名。
+- 设计语言统一用 `pressed` 指「按下」，不再用 `active` 作为状态名。
 - `focus` 是焦点环状态，不计入 fill 的四状态（hover / pressed / selected / disabled）；填充态不派生 focus 颜色。
 - 状态只改覆盖层、框内指示物或不触发重排的变形；布局属性不参与状态表达。
 
@@ -68,4 +67,4 @@
 | 光槽（`highlight.key` / `highlight.ambient` / `shade.key` / `shadow` / `occlusion`） | [light-shadow.md](../language/light-shadow.md#84-边界与光影槽位) |
 | 面阶 / 厚度（`canvas` / `raised` / `overlay` / `inset` × `flat` / `convex` / `concave`） | [surface-material.md](../language/surface.md#71-面--层级--填充--厚度) |
 | 表面风格五维 / 四读法 | [composition.md](../experience/composition.md#136-表面风格五维与四读法) |
-| 判据 ID | 设计哲学 |
+| 判据 ID | design-philosophy.md |
