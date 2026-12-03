@@ -13,7 +13,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | 项 | 内容 |
 |---|---|
 | 覆盖 | 设计原则与语言、设计流程、颜色、排版、空间与形状、布局、表面与光影、动效、交互状态、数据 / 图形 / 内容、构图、光学对齐、结构方案、项目类型与页面角色、感知质量、评审与风格 |
-| 可复用 | 任意设计系统 / 组件库的设计评审、取档、对比度核对、页面结构、层级、状态、设计规格、结构方案、类型倾向判断、感知质量诊断与风格方案集 |
+| 可复用 | 任意设计体系 / 组件产品的设计评审、取档、对比度核对、页面结构、层级、状态、设计规格、结构方案、类型倾向判断、感知质量诊断与风格方案集 |
 | 不适用 | 代码规范与代码架构（用 Codecraft）；文档组织（用 Docscraft）；业务建模 |
 | 不在范围 | 品牌创作、插画、图标绘制；强制检查与阻断性结论；具体实现与工具命令；导航与信息架构、跨页多步流程的编排（页面内步骤与错误呈现仍可评） |
 
@@ -21,13 +21,14 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 
 | 目录 | 放什么 |
 |---|---|
-| `docs/language/` | 九维度取值投影：颜色 / 文字 / 排版 / 布局 / 边界 / 面 / 光影 / 动画 / 结构（生成物） |
-| `docs/rules/` | 规范投影：原则 / 流程 / 状态 / 评审 / 计算索引 / 无障碍（生成物） |
-| `docs/guides/` | 偏好投影：配色方向等（生成物） |
-| `docs/experience/` | 方法论投影：构图 / 风格 / 风格复刻 / 间距分组 / 感知质量（生成物） |
-| `docs/practice/` | skill 独有的业务 / 类型层：结构方案库、项目类型与页面角色（本包维护） |
-| `docs/README.md` · `docs/USAGE.md` | 知识索引与用法（本包维护） |
-| `scenarios/` | 各维度评审、内容评审、设计批评、感知质量评审、页面 / 组件设计规格、风格构建、品牌色配置、评审分级、结构方案 |
+| `docs/language/` | 平台中立的九维度设计知识：颜色 / 文字 / 排版 / 布局 / 边界 / 面 / 光影 / 动画 / 结构 |
+| `docs/rules/` | 平台中立的规范：原则 / 流程 / 状态 / 评审 / 无障碍 |
+| `docs/guides/` | 平台中立的偏好：配色方向等 |
+| `docs/experience/` | 平台中立的方法论：构图 / 风格 / 间距分组 |
+| `docs/practice/` | 结构方案库、项目类型与页面角色 |
+| `platforms/web/` | Web 实现指南、CSS 代码与反例；后续按同结构增加 `platforms/android/`、`platforms/ios/` |
+| `docs/README.md` · `docs/USAGE.md` | 知识索引与用法 |
+| `scenarios/` | 各维度评审、内容评审、设计批评、页面 / 组件设计规格、风格构建、品牌色配置、评审分级、结构方案 |
 | `prompts/` | 输出格式 |
 | `templates/` | 评审报告、品牌色检查表、设计规格、批评报告、风格方案集、方案集 |
 | `evals/` | 黄金任务（仓库内，不随包发布） |
@@ -46,7 +47,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | 动效 / 反馈 | `docs/language/motion.md` + `scenarios/review-motion.md` | 评审报告 |
 | 交互状态 | `docs/rules/states.md` + `scenarios/review-states.md` | 评审报告 |
 | 数据 / 图形 / 内容 | `docs/language/color.md` + `docs/language/typesetting.md` + `scenarios/review-content.md` | 评审报告 |
-| 构图 / 场景 | `docs/experience/composition.md` + `scenarios/review-critique.md` | 评审 / 批评报告 |
+| 构图 / 场景 / 视觉不适定位 | `docs/experience/composition.md` + `scenarios/review-critique.md` | 评审 / 批评报告 |
 | 光学对齐 / 图标与文字 / 圆角容器 | `docs/experience/composition.md` + `docs/language/typesetting.md` | 对齐判断与修正建议 |
 | 项目类型 / 页面角色倾向（Audit / Plan） | `docs/practice/project-types.md` | 类型与角色对照 + 倾向与不适用项 |
 | 结构方案（已有页面换排法） | `docs/practice/patterns.md` + `scenarios/refine.md` | 方案集 |
@@ -58,6 +59,8 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | 参考已有风格复刻 | `docs/experience/style.md` + `docs/experience/style-replication.md` + `scenarios/reproduce-style.md` | 风格特征、差异归因与缺口清单 |
 | 配置品牌色 | `docs/guides/color-selection.md` + `docs/language/color.md` + `scenarios/configure-brand-color.md` | 可达性结论 + 建议 |
 | 审计分级 / 边界 | `docs/language/color.md` + `docs/rules/a11y.md` + `scenarios/check-contrast-audit.md` | 分级说明 |
+| Web 实现 / CSS / 状态伪类 / 单位换算 | `platforms/web/README.md` + 对应篇 | 实现建议与代码反例 |
+| 平台无关的设计判断 | `docs/language` / `docs/rules` / `docs/guides` / `docs/experience` | 设计建议与判据 |
 | 使用说明 | `docs/USAGE.md` | 模式、任务路由、提示词与输出边界 |
 | 知识库索引 | `docs/README.md` | 阅读顺序与单一归属 |
 | 输出格式 | `prompts/output.md` | 报告 / 清单 / 规格 / 方案集 |
@@ -71,7 +74,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 
 ## 模式
 
-| 模式 | 读写 | 产物 |
+| 模式 | 读写 | 输出 |
 |---|---|---|
 | **Audit** | 只读 | 评审报告、批评报告、诊断单、一致性检查 |
 | **Plan** | 只读 | 设计规格、结构方案集、风格方案集、调整计划 |
@@ -81,15 +84,15 @@ Compose（设计规格）、Refine（结构方案）、Critique（设计批评�
 
 本 skill 默认出报告；只有明确要求才落到文件。
 
-## 内容分块
+## 知识分层
 
-| 块 | 来源 | 更新方式 |
+| 层 | 装什么 | 规则 |
 |---|---|---|
-| 设计语言 | 设计系统的设计语言 | 每次设计语言更新重写；不保留第二份取值 |
-| 设计经验 | 设计系统的设计经验 | 每次设计经验更新重写 |
-| skill 独有（场景 / 输出格式 / 模板） | 本 skill | 唯一真源，不反向同步 |
+| 平台中立知识 | `docs/language` / `rules` / `guides` / `experience` / `practice` | 抽象概念、取值、公式、判据；不写代码、产品名、内部路径、日期与变更历史 |
+| 平台实现 | `platforms/<platform>/` | 只有这里可以写代码、平台差异与反例；每篇声明平台，不写内部产品与业务 |
+| 场景与输出 | `scenarios/` / `prompts/` / `templates/` | 评审与设计规格的场景、输出格式与模板 |
 
-派生块按来源重写，原生块没有外部来源；设计系统更新时同批更新派生块与版本记录。
+> 平台实现按目录分平台：Web 在 `platforms/web/`，后续用 `platforms/android/`、`platforms/ios/` 扩展；平台无关的判断留在 `docs/`。
 
 ## 修改任务入口
 
@@ -119,10 +122,10 @@ Compose（设计规格）、Refine（结构方案）、Critique（设计批评�
 ## 禁止
 
 - 不发明档位 / 目标；只在既有档位里取最近档。
-- 不把 alpha 当设计值；目标是值位，alpha 是产物。
+- 不把 alpha 当设计值；目标是值位，alpha 是载体。
 - 不把未知底判成通过；图片 / 动态色标 `unverified`。
 - 不在 Audit / Plan 改文件。
-- 不写实现状态；不引用产品名、实现术语、工具命令。
+- `docs/` 不写实现状态；平台实现只放 `platforms/<platform>/`；不引用内部产品名与内部工具命令。
 - 不把建议写成强制检查；不下阻断性结论。
 - 不把类型卡当页面模板；类型倾向只调权重，角色任务不被类型覆盖。
 - 不新增知识库没有的规则；数值、公式与档位表要与正文一致，并随版本更新。
@@ -130,5 +133,5 @@ Compose（设计规格）、Refine（结构方案）、Critique（设计批评�
 ## 与其它 skill 的边界
 
 - **Codecraft**：代码规范、架构与工程检查。
-- **Docscraft**：文档分层、真源治理、ADR。
+- **Docscraft**：文档分层、文档治理、ADR。
 - **Designcraft**：设计知识、视觉评审、取档与设计规格。

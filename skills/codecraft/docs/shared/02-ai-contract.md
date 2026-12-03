@@ -1,6 +1,6 @@
 # AI 生成契约 v1
 
-> 2026-10-27 · v1 稳定版。
+> v1 稳定版。
 > 用途：所有模型 / agent 生成或修改代码前先读；与《代码宪法 v1》《代码族卡 v1》配套。
 > 范围：JS/TS 项目；前端与 JS/TS 后端分轨。示例原生优先（TS / Web API），框架只给 Vue 3 / React；后端用 `docs/backend/`，不套用 Page / Component 等前端族。
 > 术语：English（中文）。

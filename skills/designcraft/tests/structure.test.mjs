@@ -42,6 +42,13 @@ const REQUIRED = [
   'docs/practice/README.md',
   'docs/practice/patterns.md',
   'docs/practice/project-types.md',
+  'platforms/web/README.md',
+  'platforms/web/units-and-breakpoints.md',
+  'platforms/web/page-layout.md',
+  'platforms/web/state-primitives.md',
+  'platforms/web/scaled-containers.md',
+  'platforms/web/icon-delivery.md',
+  'scripts/check-knowledge.mjs',
   'scripts/sync-design-docs.mjs',
   'scenarios/review-typography.md',
   'scenarios/review-color.md',
@@ -268,13 +275,34 @@ void test('authored knowledge dirs avoid CSS property names', () => {
 
 void test('generated projections carry a marker and no product identity', () => {
   const PRODUCT_IDENTITY = ['Drafter', 'viewer', 'Ultime', '@ultime', 'packages/', '/Users/']
+  const AUTHORED = new Set([
+    'docs/experience/README.md',
+    'docs/experience/perceived-quality.md',
+    'docs/experience/style-replication.md',
+  ])
   for (const dir of GENERATED_DIRS) {
     for (const file of markdownFiles(path.join(ROOT, dir))) {
+      const relFile = path.relative(ROOT, file).split(path.sep).join('/')
       const text = fs.readFileSync(file, 'utf8')
-      assert.match(text, /^<!-- 生成文件，勿手改/m, `${path.relative(ROOT, file)} must carry the generated marker`)
-      assert.match(text, /^> 适用：/m, `${path.relative(ROOT, file)} must declare its scope`)
+      if (!AUTHORED.has(relFile)) {
+        assert.match(text, /^<!-- 生成文件，勿手改/m, `${relFile} must carry the generated marker`)
+      }
+      assert.match(text, /^> 适用：/m, `${relFile} must declare its scope`)
       for (const term of PRODUCT_IDENTITY) {
-        assert.ok(!text.includes(term), `${path.relative(ROOT, file)} must not contain product identity: ${term}`)
+        assert.ok(!text.includes(term), `${relFile} must not contain product identity: ${term}`)
+      }
+    }
+  }
+})
+
+void test('generated projections carry no source-only paths', () => {
+  const SOURCE_ONLY = ['design-philosophy', 'spec/']
+  for (const dir of GENERATED_DIRS) {
+    for (const file of markdownFiles(path.join(ROOT, dir))) {
+      const relFile = path.relative(ROOT, file).split(path.sep).join('/')
+      const text = fs.readFileSync(file, 'utf8')
+      for (const term of SOURCE_ONLY) {
+        assert.ok(!text.includes(term), `${relFile} must not contain source-only path: ${term}`)
       }
     }
   }
@@ -377,10 +405,10 @@ void test('refine.md keeps the diagnosis gate and report boundary', () => {
   const output = read('prompts/output.md')
   const template = read('templates/option-set.md')
 
-  for (const term of ['诊断三证', '默认套路', '没有值得改的结构问题', '交付校验', '不产出 HTML']) {
+  for (const term of ['诊断三证', '默认套路', '没有值得改的结构问题', '落地校验', '不产出 HTML']) {
     assert.ok(refine.includes(term), `refine.md misses ${term}`)
   }
-  for (const term of ['诊断三证', '交付校验', '不产出 HTML']) {
+  for (const term of ['诊断三证', '落地校验', '不产出 HTML']) {
     assert.ok(output.includes(term), `prompts/output.md misses ${term}`)
     assert.ok(template.includes(term), `templates/option-set.md misses ${term}`)
   }
@@ -400,7 +428,7 @@ void test('project-types.md separates platform limits from experience', () => {
   const text = read('docs/practice/project-types.md')
 
   for (const term of [
-    '## 4 平台运行时约束',
+    '## 4 平台约束',
     '## 5 规范硬要求',
     '## 6 适老与无障碍：经验与写法',
     '小程序',
@@ -455,10 +483,10 @@ void test('reproduce-style keeps the reference reproduction contract', () => {
   }
 })
 
-void test('SKILL and docs index declare content blocks', () => {
+void test('SKILL and docs index declare knowledge layers', () => {
   for (const file of ['SKILL.md', 'docs/README.md']) {
     const text = read(file)
-    for (const term of ['内容分块', '派生', 'skill 独有']) {
+    for (const term of ['知识分层', '平台实现', '平台中立知识']) {
       assert.ok(text.includes(term), `${file} misses ${term}`)
     }
   }

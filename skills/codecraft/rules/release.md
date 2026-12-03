@@ -1,7 +1,7 @@
 # 发布前检查
 
 > 定位：codecraft 对外发布前的唯一检查清单；先读本包 README / SKILL 与包定位。
-> 状态：现行（2026-11-30）。
+> 状态：现行。
 > 关系：发布检查脚本见 [release-check](../scripts/release-check.mjs)。
 
 ## 一、先定位

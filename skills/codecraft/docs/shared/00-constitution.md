@@ -1,6 +1,6 @@
 # 代码宪法 v1（JS/TS）
 
-> 2026-10-27 · v1 稳定版。
+> v1 稳定版。
 > 用途：给人和 AI 的共同约束；适用于 JS/TS 项目，前端与 JS/TS 后端分轨。
 > 读者：团队 / AI（Design Specification）。
 > 术语：English（中文）。

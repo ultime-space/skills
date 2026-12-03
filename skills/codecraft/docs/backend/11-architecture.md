@@ -1,6 +1,6 @@
 # 后端架构设计方法 v1
 
-> 2026-10-27 · v1
+> v1
 > 用途：JS/TS 后端的系统级与模块级结构决策；前端方法见 `docs/frontend/06-architecture.md`。
 > 边界：只讨论代码架构与模块边界；业务建模、部署拓扑、容量规划不在本文。运行时差异不改变角色划分。
 > 关系：规则见 `docs/shared/00-constitution.md`；族卡见 `docs/backend/10-family-cards.md`；审计见 `docs/backend/13-audit.md`。

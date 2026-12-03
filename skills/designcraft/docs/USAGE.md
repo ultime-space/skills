@@ -1,7 +1,7 @@
 # 使用说明
 
 > 适用：Designcraft 的模式、任务路由、提示词、输出与边界；第一次使用先读根 README。
-> 状态：现行（2026-11-19）。
+> 状态：现行。
 > 关系：根 README 见 [../README.md](../README.md)；路由见 [../SKILL.md](../SKILL.md)；场景见 [`../scenarios/`](../scenarios/)；输出格式见 [`../prompts/output.md`](../prompts/output.md)。
 
 ## 一、三种模式
@@ -35,6 +35,8 @@
 | 修改任务前自检 | `SKILL.md`「修改任务入口」 | 必读维度与自检顺序 |
 | 判断项目 / 页面先解决什么 | `docs/practice/project-types.md` | 类型与角色倾向 |
 | 光学对齐 | `docs/experience/composition.md` + `docs/language/typesetting.md` | 对齐判断与修正建议 |
+| Web 实现 / CSS / 状态伪类 / 单位 | `platforms/web/README.md` + 对应篇 | 实现建议与代码反例 |
+| 平台无关的设计判断 | `docs/language` / `docs/rules` / `docs/guides` / `docs/experience` | 设计建议与判据 |
 
 ## 三、提示词
 

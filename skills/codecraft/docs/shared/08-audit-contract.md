@@ -1,6 +1,6 @@
 # 审计输出契约 v1
 
-> 2026-10-27 · v1
+> v1
 > 用途：约束 Audit 模式的判定、证据、局限与一致性，防止把“静态检查 0 findings”写成“全部通过”。
 > 范围：JS/TS 项目；前端与后端共用本契约，规则解释分别在 `docs/frontend/09-audit.md` 与 `docs/backend/13-audit.md`。
 > 关系：流程见 `docs/shared/02-ai-contract.md`；格式见 `prompts/output.md`；规则正文见 `docs/shared/00-constitution.md`。

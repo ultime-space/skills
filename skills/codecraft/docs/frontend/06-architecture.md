@@ -211,7 +211,7 @@ src/
 # ADR-0001: 采用模块化单体而非微服务
 
 - Status: Accepted | Superseded by ADR-0005 | Deprecated
-- Date: 2026-10-26
+- Date: <YYYY-MM-DD>
 - Deciders: ...
 - Context: 3 人团队、单产品、部署不痛；微服务会引入分布式事务与运维成本。
 - Decision: 先做模块化单体，模块间只通过 public API 通信；预留按模块拆出的可能。

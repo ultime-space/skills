@@ -39,6 +39,12 @@ test('内容检查：内部名来自边界数据', () => {
   assert.equal(scanText('a.md', '@scope/public').length, 0)
 })
 
+test('内容检查：文档头不写日期', () => {
+  assert.equal(scanText('docs/a.md', '> 2026-10-27 · v1').length, 1)
+  assert.equal(scanText('docs/a.md', '> v1').length, 0)
+  assert.equal(scanText('docs/a.md', '> 状态：现行（2026-11-30）').length, 1)
+})
+
 test('内容检查：例外按文件与规则放行', () => {
   const allow = [{ file: 'a.md', rule: 'absolute-path', reason: 'test' }]
   assert.equal(scanText('a.md', '/Users/alice/project', allow).length, 0)

@@ -87,6 +87,16 @@ const CONTENT_RULES = [
     pattern: new RegExp(`\\b(?:${PRODUCT_ALTERNATION})\\b`, 'gi'),
     hint: '内部产品名',
   },
+  {
+    id: 'status-date',
+    pattern: /^> 状态：.*20\d{2}-\d{2}/g,
+    hint: '对外文档状态行不写日期',
+  },
+  {
+    id: 'doc-header-date',
+    pattern: /^>\s*20\d{2}-\d{2}/,
+    hint: '对外文档头不写日期',
+  },
 ]
 
 /** 按文件放行的内容；每条例外都要写理由。 */
