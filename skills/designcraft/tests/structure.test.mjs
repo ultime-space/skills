@@ -308,10 +308,13 @@ void test('generated projections carry no source-only paths', () => {
   }
 })
 
-void test('sync script exists and check mode is documented', () => {
+void test('sync script reads the section manifest', () => {
   const script = read('scripts/sync-design-docs.mjs')
   assert.ok(script.includes('--check'), 'sync script must support --check drift mode')
-  assert.ok(script.includes('MANIFEST'), 'sync script must declare an explicit source whitelist')
+  assert.ok(script.includes('sync-manifest.json'), 'sync script must read the section manifest')
+  const manifest = JSON.parse(read('scripts/sync-manifest.json'))
+  assert.equal(manifest.version, 1)
+  assert.ok(manifest.files.length > 0, 'section manifest must list generated files')
 })
 
 void test('pattern entries keep the five required fields', () => {

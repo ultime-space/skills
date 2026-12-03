@@ -53,6 +53,7 @@
     "eval": "node evals/run.mjs",
     "self-check": "node bin/codecraft.mjs check --root . --pack design-system --exclude \"evals/fixtures/**\" --ci",
     "release-check": "node scripts/release-check.mjs",
+    "release:verify": "node scripts/release-verify.mjs",
     "prepublishOnly": "npm test && npm run release-check && npm run self-check"
   },
   "engines": {

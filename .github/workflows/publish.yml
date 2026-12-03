@@ -50,3 +50,6 @@ jobs:
       # Requires npm Trusted Publishing configured for ultime-space/skills + publish.yml.
       - name: Publish
         run: npm publish --access public --provenance
+
+      - name: Verify registry tarball
+        run: node scripts/release-verify.mjs

@@ -46,8 +46,10 @@
     "test": "node scripts/check-knowledge.mjs && node --test tests/*.test.mjs",
     "check:knowledge": "node scripts/check-knowledge.mjs",
     "sync:check": "node scripts/sync-design-docs.mjs --check",
+    "integrity:check": "node scripts/sync-design-docs.mjs --integrity",
     "release-check": "node scripts/release-check.mjs",
-    "prepublishOnly": "npm test && npm run sync:check && npm run release-check"
+    "release:verify": "node scripts/release-verify.mjs",
+    "prepublishOnly": "npm test && npm run integrity:check && npm run release-check"
   },
   "engines": {
     "node": ">=22.18"

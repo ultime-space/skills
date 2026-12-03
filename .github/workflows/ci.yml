@@ -68,7 +68,7 @@ jobs:
           package-manager-cache: false
 
       - run: npm test
-      - run: npm run sync:check
+      - run: npm run integrity:check
       - run: npm run release-check
       - run: npm pack --dry-run
 
@@ -81,5 +81,7 @@ jobs:
         run: |
           diff skills/codecraft/scripts/check-package-content.mjs skills/designcraft/scripts/check-package-content.mjs
           diff skills/codecraft/scripts/check-package-content.mjs skills/docscraft/scripts/check-package-content.mjs
+          diff skills/codecraft/scripts/release-verify.mjs skills/designcraft/scripts/release-verify.mjs
+          diff skills/codecraft/scripts/release-verify.mjs skills/docscraft/scripts/release-verify.mjs
           diff skills/codecraft/tests/release-content.test.mjs skills/designcraft/tests/release-content.test.mjs
           diff skills/codecraft/tests/release-content.test.mjs skills/docscraft/tests/release-content.test.mjs
