@@ -28,7 +28,7 @@ npm pack --dry-run    # 查看实际打包文件
 ```
 
 - 新增 / 修改文档结构必须过 `npm test`；被引用的路径必须存在。
-- `docs/` 的 language / rules / guides / experience 由维护者同步生成；改这些内容要先改知识源，再重跑同步；直接手改会被 `sync:check` 拦下。
+- `docs/` 的 language / rules / guides 与 experience 的构图 / 风格 / 分离由维护者同步生成；其余篇直接维护。改生成篇要先改知识源，再重跑同步；直接手改会被 `sync:check` 拦下。
 - `release-check` 会按 npm 实际打包清单扫描内部路径、内部包名、本地绝对路径与敏感文件；规则在 `scripts/check-package-content.mjs`，例外写在 `ALLOW` 并注明理由。
 - 不提交密钥、客户名、内部路径；发现疑似凭据立即停止并提示轮换。
 
