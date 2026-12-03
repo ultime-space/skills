@@ -103,6 +103,11 @@ function transformLinks(text, sourceRel, destRel) {
   })
 }
 
+/** 正文里的源目录名映射到本包路径；跳过 URL 与已映射路径。 */
+function mapSourcePaths(text) {
+  return text.replace(/(?<![\w/:.])spec\//g, 'rules/')
+}
+
 /** 发布物必须产品无关；生成前先由源文档保证纯净，不在投影阶段做内容替换。 */
 
 
@@ -134,7 +139,8 @@ function replaceHeader(text, sourceRel) {
 
 function render(sourceRel, destRel) {
   const raw = fs.readFileSync(path.join(SOURCE, sourceRel), 'utf8')
-  return `${transformLinks(stripInternalSections(replaceHeader(raw, sourceRel)), sourceRel, destRel).trimEnd()}\n`
+  const body = mapSourcePaths(transformLinks(stripInternalSections(replaceHeader(raw, sourceRel)), sourceRel, destRel))
+  return `${body.trimEnd()}\n`
 }
 
 if (check) {

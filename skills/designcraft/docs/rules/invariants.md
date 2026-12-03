@@ -51,12 +51,12 @@
 
 | 数值 / 名字 | 主人 |
 |---|---|
-| 面阶目标、画布对称比 | [surface-material.md](../language/surface.md#71-面--层级--填充--厚度) |
+| 面阶目标、画布对称比 | [surface.md](../language/surface.md#71-面--层级--填充--厚度) |
 | 色轴档位与派生参数 | [color.md §4.2.6](../language/color.md#426-色轴值域与派生函数) |
 | 阴影三层、环境遮蔽几何 | [light-shadow.md](../language/light-shadow.md#822-投影的三层结构) |
 | 时长 / 循环 / 延迟 / 曲线 | [motion.md](../language/motion.md#92-四条轴) |
-| 间距 / 尺寸 / 圆角档 | [space-shape.md](../language/structure.md) |
-| 字号 / 字重 / 行高 / 字距 | [typography.md](../language/text.md) |
+| 间距 / 尺寸 / 圆角档 | [structure.md](../language/structure.md) |
+| 字号 / 字重 / 行高 / 字距 | [text.md](../language/text.md) |
 
 ## 名字的主人
 
@@ -65,6 +65,6 @@
 | 对比目标、门槛 | 本文件 |
 | 状态词表 | 本文件 |
 | 光槽（`highlight.key` / `highlight.ambient` / `shade.key` / `shadow` / `occlusion`） | [light-shadow.md](../language/light-shadow.md#84-边界与光影槽位) |
-| 面阶 / 厚度（`canvas` / `raised` / `overlay` / `inset` × `flat` / `convex` / `concave`） | [surface-material.md](../language/surface.md#71-面--层级--填充--厚度) |
+| 面阶 / 厚度（`canvas` / `raised` / `overlay` / `inset` × `flat` / `convex` / `concave`） | [surface.md](../language/surface.md#71-面--层级--填充--厚度) |
 | 表面风格五维 / 四读法 | [composition.md](../experience/composition.md#136-表面风格五维与四读法) |
-| 判据 ID | design-philosophy.md |
+| 判据 ID | 哲学 §六 |

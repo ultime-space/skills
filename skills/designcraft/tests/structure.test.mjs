@@ -295,6 +295,19 @@ void test('generated projections carry a marker and no product identity', () => 
   }
 })
 
+void test('generated projections carry no source-only paths', () => {
+  const SOURCE_ONLY = ['design-philosophy', 'spec/']
+  for (const dir of GENERATED_DIRS) {
+    for (const file of markdownFiles(path.join(ROOT, dir))) {
+      const relFile = path.relative(ROOT, file).split(path.sep).join('/')
+      const text = fs.readFileSync(file, 'utf8')
+      for (const term of SOURCE_ONLY) {
+        assert.ok(!text.includes(term), `${relFile} must not contain source-only path: ${term}`)
+      }
+    }
+  }
+})
+
 void test('sync script exists and check mode is documented', () => {
   const script = read('scripts/sync-design-docs.mjs')
   assert.ok(script.includes('--check'), 'sync script must support --check drift mode')
