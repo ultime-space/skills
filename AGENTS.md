@@ -35,5 +35,6 @@
 ## 发布前
 
 - 每个 skill 的完整清单：`skills/<name>/rules/release.md`。
+- **发布流程**：`main` 受保护，发布改动走 PR 并通过 required checks；仓库不允许 merge commit，用 squash 合并。合并后从 `origin/main` 打 `codecraft-v*` / `docscraft-v*` / `designcraft-v*` tag 并推送，由 CI 用 Trusted Publishing 发布；不要本地 `npm publish`。
 - 三个包分别跑 `npm test` + `npm run release-check`；designcraft 另跑 `npm run sync:check` 与 `npm run integrity:check`，codecraft 另跑 `npm run self-check`。
 - 发布前读对应 `SKILL.md` / `README.md` / `CHANGELOG.md`，确认无内部路径、内部包名、路线图、未发布内容与其它产品名。
