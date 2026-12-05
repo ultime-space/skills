@@ -1,7 +1,7 @@
 # Designcraft 文档
 
 > 适用：面向 AI 的设计知识索引：平台中立知识 + 平台实现 + 场景 / 输出 / 模板的路由入口。
-> 版本：1.2.x（完整版本见 [VERSION](../VERSION)）；变更见 [CHANGELOG](../CHANGELOG.md)。
+> 版本：1.3.x（完整版本见 [VERSION](../VERSION)）；变更见 [CHANGELOG](../CHANGELOG.md)。
 > 关系：入口见 [SKILL](../SKILL.md)；用法见 [USAGE](./USAGE.md)。
 
 ## 索引
@@ -13,7 +13,7 @@
 | 设计指南 | [guides](./guides/README.md) | 我们的偏好：配色方向 |
 | 设计经验 | [experience](./experience/README.md) | 构图 / 风格 / 分离 / 感知质量 / 风格复刻 |
 | 业务与类型 | [practice](./practice/README.md) | 结构方案库、项目类型与页面角色 |
-| 平台实现 | [platforms/web](../platforms/web/README.md) | Web 实现指南、CSS 代码与反例；后续按同结构增加其它平台 |
+| 平台实践 | [platforms/web](../platforms/web/README.md) · [platforms/miniprogram](../platforms/miniprogram/README.md) | 设计落地约束、单位 / 布局 / 状态最小示例与反例；小程序设计实践与平台提醒；不写框架应用代码 |
 | 用法 | [USAGE](./USAGE.md) | 模式、任务路由、提示词、输出与边界 |
 
 ## 知识分层
@@ -21,7 +21,7 @@
 | 层 | 装什么 | 边界 |
 |---|---|---|
 | 平台中立知识 | `docs/language` / `rules` / `guides` / `experience` / `practice` | 抽象概念、取值、公式、判据；不写代码、产品名、内部路径、日期与变更历史 |
-| 平台实现 | `platforms/<platform>/` | 只有这里可以写代码、平台差异与反例；每篇声明平台，不写内部产品与业务 |
+| 平台实践 | `platforms/<platform>/` | 设计落地约束、平台保留区 / 安全区 / 窗口模式等设计提醒、最小示例与反例；不写具体实现与框架用法；每篇声明平台，不写内部产品与业务 |
 | 场景与输出 | `scenarios/` / `prompts/` / `templates/` | 评审与设计规格的场景、输出格式与模板 |
 
 ## 单一归属
@@ -35,7 +35,7 @@
 | 配色方向 | `docs/guides/` 对应篇 |
 | 构图、风格、分离、感知质量、风格复刻 | `docs/experience/` 对应篇 |
 | 结构方案库（S1–S16）· 项目类型与页面角色 | `docs/practice/patterns.md` · `docs/practice/project-types.md` |
-| Web 实现、平台差异与代码反例 | `platforms/web/` |
+| 平台实现、平台差异与代码反例 | `platforms/<platform>/` |
 | 评审流程与场景 | `scenarios/` |
 | 输出格式 | `prompts/output.md` |
 

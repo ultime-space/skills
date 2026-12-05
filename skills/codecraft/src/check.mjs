@@ -155,7 +155,7 @@ export function check(root, options = {}) {
   if (pack === 'library') result = checkLibrary(absRoot, options, coverage)
   else if (pack === 'design-system') result = checkDesignSystem(absRoot, options, coverage)
   else result = checkApp(absRoot, options, coverage)
-  return { ...result, coverage: snapshotCoverage(coverage, result.files, pack) }
+  return { ...result, coverage: snapshotCoverage(coverage, result.files, pack, result.findings) }
 }
 
 /** 扫描覆盖统计：让「0 findings」可解释——跳过了什么、没扫什么语言，一眼可查。 */
@@ -180,12 +180,13 @@ const RULE_LIMITATIONS = {
   A11: ['filename + build-output location; generated files outside dist/build/generated need an explicit marker to be recognised'],
 }
 
-function snapshotCoverage(coverage, files, pack) {
+function snapshotCoverage(coverage, files, pack, findings = []) {
   const ruleIds = pack === 'app' ? ['A6', 'A17', 'A21'] : ['A2', 'A6', 'A11', 'A21']
   const rules = {}
   for (const id of ruleIds) {
     rules[id] = {
       scanned: id === 'A21' ? coverage.secretFiles : files,
+      findings: findings.filter((finding) => finding.rule === id).length,
       limitations: RULE_LIMITATIONS[id] ?? [],
     }
   }

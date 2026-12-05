@@ -14,6 +14,16 @@
 
 项目 `README.md` → 根 / 端 `AGENTS.md` → `rules/` → 相关 `docs/`。
 
+## 阶段 0：入口缺失
+
+项目没有 README / AGENTS / docs 时，先给最小文件集建议，再按 D1–D13 审计：
+
+- `README.md`：定位、快速开始、目录、验证。
+- `AGENTS.md`：入口、先读顺序与红线，用 [`templates/AGENTS.md`](../templates/AGENTS.md) 的最小集合。
+- `rules/`：事实 / 约束 / 判断三类规则，用 [`templates/rules.md`](../templates/rules.md) 的最小集合。
+
+阶段 0 在 Audit / Plan 只给清单与建议，不创建或改写文件；Apply 时才补齐入口与最小规则。不新增第二套审计流程；补齐后仍按本场景的 D1–D13 判定。这里的「阶段 0」指入口缺失时的审计起步，不是 checklist §7 修复计划表的阶段 0。
+
 ## 步骤
 
 1. 画文档地图：入口、正文、决策、生成物、索引。
@@ -31,6 +41,7 @@
 
 - 结论
 - 文档地图
+- 逐条判定：D1–D13 全覆盖，定义见 [`docs/contracts/01-checklist.md`](../docs/contracts/01-checklist.md)；不适用写 `na` 与原因
 - 问题表（证据 / 影响 / 优先级）
 - 修复计划（阶段 / 回滚 / 验收）
 - 验证

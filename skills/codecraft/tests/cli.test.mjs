@@ -55,6 +55,25 @@ void test('cli: --ci turns findings into a failing exit', () => {
   }
 })
 
+void test('cli: report includes per-rule static coverage and findings count', () => {
+  const root = tempRoot()
+  try {
+    fs.mkdirSync(path.join(root, 'src', 'pages'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'src', 'pages', 'home.ts'), "import { User } from '@/external/user'\n")
+
+    const json = JSON.parse(run(['check', '--root', root, '--format', 'json']).stdout)
+    assert.equal(json.coverage.rules.A17.findings, 1)
+
+    const markdown = run(['check', '--root', root])
+    assert.equal(markdown.status, 0)
+    assert.match(markdown.stdout, /## Coverage/)
+    assert.match(markdown.stdout, /\| A17 \|/)
+    assert.match(markdown.stdout, /0 findings 不等于规则通过/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 void test('cli: ignore suppresses findings and keeps them in the report', () => {
   const root = tempRoot()
   try {

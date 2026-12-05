@@ -51,6 +51,13 @@ npx skills add ultime-space/skills --skill docscraft
 重点：事实 / 约束 / 判断分类、owner 与复核日期、入口是否只做索引。
 ```
 
+**文档退役 / 归档**
+
+```text
+用 Docscraft 按 scenarios/retire-docs.md 评估这批文档哪些可以退役，Audit 模式，只读。
+重点：已完成 / 已被取代 / 已被上游接收；保留决策与修复记录，检查死链。
+```
+
 **画图表 / 修示意图**
 
 ```text

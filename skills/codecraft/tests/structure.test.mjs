@@ -126,3 +126,36 @@ void test('CLI help pack rules match README', () => {
     assert.deepEqual(actual, rules, `CLI help pack ${pack} rules drift from README`)
   }
 })
+
+void test('feedback round contracts are present', () => {
+  const skill = read('SKILL.md')
+  for (const term of ['Diff / MR 审计', '--since <base>', '0 findings']) {
+    assert.ok(skill.includes(term), `SKILL.md misses ${term}`)
+  }
+
+  const audit = read('docs/frontend/09-audit.md')
+  for (const term of ['没有显式外部 / 生成边界', 'DTO', 'warn']) {
+    assert.ok(audit.includes(term), `09-audit.md misses ${term}`)
+  }
+
+  const existing = read('scenarios/audit-existing.md')
+  for (const term of ['没有 `external/` / `generated/` 边界', 'Wrapper 角色', '不判 `na`']) {
+    assert.ok(existing.includes(term), `audit-existing.md misses ${term}`)
+  }
+
+  const review = read('scenarios/refactor-review.md')
+  for (const term of ['check --changed', 'check --since <base> --ci', 'exit 2']) {
+    assert.ok(review.includes(term), `refactor-review.md misses ${term}`)
+  }
+
+  const gates = read('docs/shared/04-gates.md')
+  for (const term of ['自定义脚本', '项目仓库', '不随 skill 发布']) {
+    assert.ok(gates.includes(term), `04-gates.md misses ${term}`)
+  }
+})
+
+void test('gate flags describe the actual default without contradiction', () => {
+  assert.match(HELP, /--no-gates\s+Explicitly skip gates/)
+  assert.match(HELP, /--run-gates\s+Explicitly run configured gates in audit \(gates are off by default\)/)
+  assert.doesNotMatch(HELP, /Skip gates in audit \/ plan/)
+})

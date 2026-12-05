@@ -1,7 +1,7 @@
 # Codecraft
 
-> 面向 JS/TS 的代码规范与代码架构设计（不含业务架构），作为可安装的 skill 包。
-> 前端与 JS/TS 后端分轨：共享 A1–A21、门禁与输出契约，族卡与架构按端读取；其它语言不在范围。
+> 当前面向 JS/TS 的代码规范与代码架构设计（不含业务架构），作为可安装的 skill 包。
+> 前端与 JS/TS 后端分轨：共享 A1–A21、门禁与输出契约，族卡与架构按端读取；其它语言暂不覆盖，通用知识可支撑后续语言线。
 
 - 版本：见 [VERSION](./VERSION)
 - npm：[@ultime/codecraft](https://www.npmjs.com/package/@ultime/codecraft)
@@ -56,7 +56,7 @@
 | 共享 | A1–A21、门禁契约、模式选型、审计口径、术语 |
 | 分端 | 前端：Page / Component / Behavior / State / Transport / Wrapper（内外转换）/ Type …；后端：Route / Controller / Validation / Service / Repository / DB / Job / Cache / Auth … |
 | 不适用 | 业务架构、角色 / 流程 / 领域建模；前端族不套后端，后端族不套前端 |
-| 不在范围 | Java / Go / Python 等其它语言；云资源、部署拓扑与容量规划 |
+| 暂不覆盖 | Java / Go / Python 等其它语言（当前主线 JS/TS，未来可按实践线并列扩展）；云资源、部署拓扑与容量规划 |
 
 内容按「共享 + 两端」分层，按需取用：
 
