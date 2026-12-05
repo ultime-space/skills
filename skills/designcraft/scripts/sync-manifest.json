@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "source": "language/README.md",
+      "dest": "language/README.md",
+      "intro": false,
+      "sections": [
+        "## 阅读指南",
+        "## 九个维度",
+        "## 维度文件模板",
+        "## 任务入口"
+      ],
+      "contentHash": "sha256:fc28bbdff94ab03cab308415ffc1a2b34ab55d19c10b0f8513be6aee52ca7b72"
+    },
+    {
+      "source": "language/color.md",
+      "dest": "language/color.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 4.1 颜色空间与评价尺度",
+        "## 4.2 色族模型：锚点 + 对比目标 + 反解",
+        "## 4.3 中性色与表面",
+        "## 4.4 语义色与状态",
+        "## 4.5 深浅模式与局部模式",
+        "## 4.6 偏色归属",
+        "## 4.7 配对与 WCAG",
+        "## 4.8 渐变",
+        "## 4.9 评审建议",
+        "## 12.1 数据色",
+        "## 12.4 数据色验证"
+      ],
+      "contentHash": "sha256:312265b924990e6edd4d3c45d1d8f9b5016099db79e97ad3ee5dd40648a48596"
+    },
+    {
+      "source": "language/text.md",
+      "dest": "language/text.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 5.1 字号与标题语义",
+        "## 5.2 字重：字体能力与项目范围",
+        "## 5.3 行高：按字体与阅读场景",
+        "## 5.4 字距：项目默认与文字系统",
+        "## 5.7 多语言 language profile",
+        "## 5.8 字体接入与回退",
+        "## 5.10 评审建议"
+      ],
+      "contentHash": "sha256:e47934fec4eb4894b639881821b8e0934f93ead8786109117c7b956aa8d6650e"
+    },
+    {
+      "source": "language/layout.md",
+      "dest": "language/layout.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 11.1 先决定「谁滚动、谁常驻、谁让位」",
+        "## 11.2 栅格与容器",
+        "## 11.3 断点与内容驱动换行",
+        "## 11.4 构图模式",
+        "## 11.5 响应式与重排",
+        "## 11.6 反模式",
+        "## 11.7 验证"
+      ],
+      "contentHash": "sha256:46251899519e6fabe3184c47dbbfb96f291cc816641e393830b2cb161e133cfd"
+    },
+    {
+      "source": "language/typesetting.md",
+      "dest": "language/typesetting.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 5.5 数字与中英混排",
+        "## 5.6 文字样式角色（组合层）",
+        "## 5.9 行内图标与文字的对齐",
+        "## 12.2 图标",
+        "## 12.3 内容设计",
+        "## 12.4 图标与内容验证"
+      ],
+      "contentHash": "sha256:5a9d4daff4cccf1eacf264544f6f5b6e326987eba7021d07f8df1ae5ac03baf3"
+    },
+    {
+      "source": "language/boundary.md",
+      "dest": "language/boundary.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 6.6 边界、焦点与选中"
+      ],
+      "contentHash": "sha256:e0725954c62ce8a38091208555bb85011f416b5cf08b9782237d9051c2517e58"
+    },
+    {
+      "source": "language/surface.md",
+      "dest": "language/surface.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 7.1 面 = 层级 + 填充 + 厚度",
+        "## 7.2 半透明有五类用途，不是一套",
+        "## 7.3 分块手段三档",
+        "## 7.4 遮罩：全区域半透明背景色，不是光影",
+        "## 7.5 未知底：系统只给中性面，填充由消费侧决定",
+        "## 7.6 材质：填充的一套实现，不是档位维度",
+        "## 7.7 系统偏好与降级",
+        "## 7.8 评审建议"
+      ],
+      "contentHash": "sha256:0b6a81a33d84b4bfedfd0981131fbf7ad2ac89380e4c3e13dbcea5b51541e9a4"
+    },
+    {
+      "source": "language/light-shadow.md",
+      "dest": "language/light-shadow.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 8.1 光照模型：方向光，不是位置光",
+        "## 8.2 场景：质感 × 方向",
+        "## 8.3 框架 / 浮层：环境光遮蔽",
+        "## 8.4 边界与光影槽位",
+        "## 8.5 视觉深度 ≠ 堆叠顺序",
+        "## 8.6 深浅与可见性",
+        "## 8.7 性能与降级",
+        "## 8.8 预设与配置边界",
+        "## 8.9 评审建议"
+      ],
+      "contentHash": "sha256:5ff1ae7bf0a386352127fee2a95844753e5d052e2e9dbfc36cff2185857ccfcf"
+    },
+    {
+      "source": "language/motion.md",
+      "dest": "language/motion.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 9.1 动效语言的四条轴",
+        "## 9.2 四条轴",
+        "## 9.3 起手角色",
+        "## 9.4 编排语言",
+        "## 9.5 反馈",
+        "## 9.6 降级与平台",
+        "## 9.7 评审建议"
+      ],
+      "contentHash": "sha256:9b98b54074700e55a74934289965837fca4b7e5b0bd748bc92ac339d1326c8df"
+    },
+    {
+      "source": "language/structure.md",
+      "dest": "language/structure.md",
+      "intro": false,
+      "sections": [
+        "## 属性结构",
+        "## 6.1 四个量必须分开",
+        "## 6.2 间距与基座",
+        "## 6.3 尺寸档与密度",
+        "## 6.4 热区与目标尺寸",
+        "## 6.5 圆角与同心嵌套",
+        "## 6.7 评审建议"
+      ],
+      "contentHash": "sha256:d5f8770297ab78a389eaa8646b90ef27b359d56b3f246d403fa781b6e6572bcb"
+    },
+    {
+      "source": "spec/README.md",
+      "dest": "rules/README.md",
+      "intro": false,
+      "sections": [
+        "## 一、规范层清单",
+        "## 二、与工程规范的边界",
+        "## 三、规范文件模板"
+      ],
+      "contentHash": "sha256:53d4895a7c079d230ea0b649ca5788a3facba287ad6b11be6420e1afe9a8e61c"
+    },
+    {
+      "source": "spec/principles.md",
+      "dest": "rules/principles.md",
+      "intro": false,
+      "sections": [
+        "## 1.1 原则清单",
+        "## 1.2 P10 骨架先于边界",
+        "## 1.3 P11 / P13 对称与守恒",
+        "## 1.4 P16 出处分三级",
+        "## 1.5 P18 自描述优先"
+      ],
+      "contentHash": "sha256:0332190088dda69c9b49aaa10b58568837dc75aa209a8d6fd007d47d3b20e8df"
+    },
+    {
+      "source": "spec/process.md",
+      "dest": "rules/process.md",
+      "intro": false,
+      "sections": [
+        "## 3.1 前置问题",
+        "## 3.2 决策顺序",
+        "## 3.3 反模式",
+        "## 3.4 两条评审轨道",
+        "## 3.5 输出建议",
+        "## 3.6 评审、审计与阻断"
+      ],
+      "contentHash": "sha256:b86464f8660596294fa6aaeca5d8ebbc0016da72dd7ce82da36867b094764f09"
+    },
+    {
+      "source": "spec/states.md",
+      "dest": "rules/states.md",
+      "intro": false,
+      "sections": [
+        "## 10.1 状态分三类",
+        "## 10.2 状态载体与占位恒定",
+        "## 10.3 交互态",
+        "## 10.4 数据态",
+        "## 10.5 异步态",
+        "## 10.6 状态组合与最坏态",
+        "## 10.7 输入环境",
+        "## 10.8 验证"
+      ],
+      "contentHash": "sha256:8748f446d0661290dec06ca2ed2fc73c141779af8194c8a2dccba2f3cf65a808"
+    },
+    {
+      "source": "spec/criteria.md",
+      "dest": "rules/criteria.md",
+      "intro": false,
+      "sections": [
+        "## 一、落点表",
+        "## 二、使用规则"
+      ],
+      "contentHash": "sha256:57981ca77b43621a5f316c941d6fcf1d0ffb387a01d1907f59776604b548f2d5"
+    },
+    {
+      "source": "spec/invariants.md",
+      "dest": "rules/invariants.md",
+      "intro": false,
+      "sections": [
+        "## 对比目标总表",
+        "## 状态词表",
+        "## 其他数值的主人",
+        "## 名字的主人"
+      ],
+      "contentHash": "sha256:a59cc510f2749a586c9f6c8f6aed80ed67d4a528084dadf2daccb8172f55aa91"
+    },
+    {
+      "source": "spec/a11y.md",
+      "dest": "rules/a11y.md",
+      "intro": false,
+      "sections": [
+        "## 17.1 WCAG 2.2 基线",
+        "## 17.2 系统偏好",
+        "## 17.3 平台降级",
+        "## 17.4 验证清单"
+      ],
+      "contentHash": "sha256:e56c8ff4a714c9f768ea3166a66367845067b94ba41e99ca33a0d594111aaad1"
+    },
+    {
+      "source": "spec/review.md",
+      "dest": "rules/review.md",
+      "intro": false,
+      "sections": [
+        "## 16.1 可检查项",
+        "## 16.2 人检",
+        "## 16.3 设计批评",
+        "## 16.4 机器检查证明不了什么"
+      ],
+      "contentHash": "sha256:f2c39639fdb7efe202fbcd749ab56278617870dbf830b83d49d7cc77f5d89374"
+    },
+    {
+      "source": "spec/appendix.md",
+      "dest": "rules/appendix.md",
+      "intro": false,
+      "sections": [
+        "## 附录 A 外部标准与出处",
+        "## 附录 B 术语表"
+      ],
+      "contentHash": "sha256:a99f1a4aede49d033615c331d0209a6021bfe8cbfd9d1c72eac91069ba71a9ee"
+    },
+    {
+      "source": "spec/contract.md",
+      "dest": "rules/contract.md",
+      "intro": false,
+      "sections": [
+        "## 一个设计值回答四个问题",
+        "## 设计维度",
+        "## 值与角色",
+        "## 模式与密度",
+        "## 命名原则",
+        "## 输出格式"
+      ],
+      "contentHash": "sha256:79c61de7ddaf2cfcb29b47824c17b5fd681f2e8a2d1b4f060dc4e82af64cc62f"
+    },
+    {
+      "source": "guides/README.md",
+      "dest": "guides/README.md",
+      "intro": false,
+      "sections": [
+        "## 一、指南清单",
+        "## 二、指南模板"
+      ],
+      "contentHash": "sha256:4bf7847e157651273772d65bc48315d72c86c97afaf6b3665aff5d8e22ac121a"
+    },
+    {
+      "source": "guides/color-selection.md",
+      "dest": "guides/color-selection.md",
+      "intro": false,
+      "sections": [
+        "## 一、适用",
+        "## 二、先写 2–3 个情绪词",
+        "## 三、三轴到颜色方向",
+        "## 四、面积与角色",
+        "## 五、收口检查",
+        "## 六、自检",
+        "## 七、反例汇总",
+        "## 八、边界"
+      ],
+      "contentHash": "sha256:4c746d1a8d0dc352dc095c6bd90bc5726e5526f2c1a432ff3a788ac25f565cb4"
+    },
+    {
+      "source": "experience/composition.md",
+      "dest": "experience/composition.md",
+      "intro": false,
+      "sections": [
+        "## 13.1 构图原则",
+        "## 13.2 场景对照",
+        "## 13.3 构图评审问题",
+        "## 13.4 视觉重量：配色用量与构图平衡",
+        "## 13.5 光学对齐",
+        "## 13.6 表面风格五维与四读法"
+      ],
+      "contentHash": "sha256:a023cbac13f84c5af5dd8c41d13e7988ac6b7f52d60d2f41daca2582dd049448"
+    },
+    {
+      "source": "experience/separation-composition.md",
+      "dest": "experience/separation-composition.md",
+      "intro": false,
+      "sections": [
+        "## 一、前置",
+        "## 二、六个机制",
+        "## 三、组合建议",
+        "## 四、优先规则",
+        "## 五、与三档预设的关系",
+        "## 六、层级叠加：平面 / 凹陷 / 凸起",
+        "## 七、间距与分割线：拼接 / 离岛",
+        "## 八、验收",
+        "## 九、边界"
+      ],
+      "contentHash": "sha256:06c218fd1e2dd416800ec8bf1c0c8c73249b44aee7a9bfa54ad2c6829218f3c8"
+    },
+    {
+      "source": "experience/style.md",
+      "dest": "experience/style.md",
+      "intro": false,
+      "sections": [
+        "## 14.1 风格 = 维度组合",
+        "## 14.2 身份维度与骨架维度",
+        "## 14.3 系统原生风格（优先）",
+        "## 14.4 流行风格 recipe（其次）",
+        "## 14.5 警告，不是硬门槛",
+        "## 14.6 风格 brief",
+        "## 14.7 常见问题",
+        "## 14.8 感知质量与高级感",
+        "## 14.9 壳层风格：先骨架，后修饰"
+      ],
+      "contentHash": "sha256:0a6faaad48c2dbe54bbe4712f8b88bcf3ce60d45b0a66a088ffe469c0c1a6c3b"
+    }
+  ]
+}

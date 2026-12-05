@@ -79,6 +79,21 @@ codecraft check --changed --format sarif > codecraft.sarif
 
 `--changed` / `--since` 只过滤 findings；底层仍做全量扫描。CI 检出的是干净工作区，此时单独 `--changed` 无变更文件会以 2 退出并提示改用 `--since <base>`。SARIF 可直接上传 GitHub Code Scanning。
 
+## 5. 自定义脚本
+
+业务检查需要项目脚本时，脚本归项目仓库，gate 只声明入口；Codecraft 不附脚本模板，也不随 skill 发布脚本。
+
+| 项 | 约定 |
+|---|---|
+| 归属 | 放项目仓库的 `scripts/` 或 CI；不写进 skill 包 |
+| 输入 | 仓库根、扫描范围、排除项；不写死本机路径 |
+| 输出 | `file:line`、规则 / 信号 ID、证据与退出码；不自动修复 |
+| 安全 | 默认只读；写文件、删文件、联网、安装依赖需用户明确确认；不读取或回显密钥 |
+| 失败 | 缺依赖、无网络、输入缺失时明确失败；区分「没跑」与「通过」，不静默跳过 |
+| 依赖 | 自包含或声明依赖；不假设 skill 已安装运行时 |
+
+执行时机：gates 默认关闭，只在用户显式 `--run-gates` / `--with-gates` 时运行项目自己的命令；不把 gate 当成 skill 内置修复。
+
 ### 4.3 存量接入（baseline）
 
 - `baseline` 记录已接受的存量 findings；启用后只对**新增**问题失败；

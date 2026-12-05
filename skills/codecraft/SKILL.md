@@ -1,11 +1,12 @@
 ---
 name: codecraft
-description: 面向 JS/TS 的代码规范与代码架构设计（Codecraft）。前端与 JS/TS 后端分轨：共享 A1–A21 与门禁，前端读 frontend 族卡，后端读 backend 族卡；用于审计、架构分析、架构设计、重构评审、规范检查与脚手架。不含业务架构。Code standard and code architecture for JS/TS projects, with separate frontend and backend tracks.
+description: 当前面向 JS/TS 的代码规范与代码架构设计（Codecraft）。前端与 JS/TS 后端分轨：共享 A1–A21 与门禁，前端读 frontend 族卡，后端读 backend 族卡；用于审计、架构分析、架构设计、重构评审、规范检查与脚手架。不含业务架构；其它语言可按同一通用知识扩展。Code standard and code architecture for JS/TS projects, with separate frontend and backend tracks.
 ---
 
 # Codecraft
 
-> 方向：JS/TS。前端与 JS/TS 后端各有一条轨；共享宪法、门禁、模式与输出契约，族卡与架构分端读取；其它语言不在范围。
+> 方向：当前以 JS/TS 为实践主线；前端与 JS/TS 后端各有一条轨；共享宪法、门禁、模式与输出契约，族卡与架构分端读取；其它语言暂不覆盖，未来可按实践线并列扩展。
+> 定位：规则文档 + 场景 + 零依赖静态检查 CLI；默认只读审计与出报告 / 计划。`check` / `audit` 只做检测，`init --apply` 只在显式要求时写脚手架；不自动修复，是否执行修复、接入 CI 或写自定义脚本由用户侧决定。
 
 ## 范围
 
@@ -16,7 +17,7 @@ description: 面向 JS/TS 的代码规范与代码架构设计（Codecraft）。
 | 共享 | A1–A21、门禁契约、模式选型、审计口径、术语 |
 | 分端 | 前端：Page / Component / Behavior / State / Transport / Wrapper / Type …；后端：Route / Controller / Validation / Service / Repository / DB / Job / Cache / Auth … |
 | 不适用 | 业务架构、角色 / 流程 / 领域建模、产品需求拆解 |
-| 不在范围 | Java / Go / Python 等其它语言；云资源与部署拓扑 |
+| 暂不覆盖 | Java / Go / Python 等其它语言（当前主线 JS/TS，未来可按实践线并列扩展）；云资源与部署拓扑 |
 
 > 示例顺序：原生 → Vue 3 / React；其它框架不预建，先在 `docs/frontend/01-family-cards.md` §12 登记。
 
@@ -36,6 +37,7 @@ description: 面向 JS/TS 的代码规范与代码架构设计（Codecraft）。
 |---|---|---|
 | 前端审计 / 评审 | 宪法 + `docs/frontend/01-family-cards.md` + `docs/frontend/09-audit.md` + `scenarios/audit-existing.md` + `templates/audit-report.md` | 报告（只读） |
 | 后端审计 / 评审 | 宪法 + `docs/backend/10-family-cards.md` + `docs/backend/13-audit.md` + `scenarios/backend-audit.md` + `templates/audit-report.md` | 报告（只读） |
+| Diff / MR 审计 | 宪法 + 对应端审计文件 + `scenarios/refactor-review.md` + `check --since <base> --ci`（本地用 `--changed`；存量用 `--baseline`，趋势用 `--compare`） | 报告（只读） |
 | 前端架构分析 / 设计 | `docs/frontend/06-architecture.md` + 宪法 | 报告 / 计划（只读） |
 | 后端架构分析 / 设计 | `docs/backend/11-architecture.md` + 宪法 | 报告 / 计划（只读） |
 | 新项目 / 脚手架 | 对应端架构 + `scenarios/new-project.md` + `templates/architecture-design.md` | 设计报告；必要时 `init` |
@@ -75,6 +77,14 @@ description: 面向 JS/TS 的代码规范与代码架构设计（Codecraft）。
 | **Apply** | 可改代码并跑门禁，需明确要求 | 改动后的代码与验证结果 |
 
 默认出报告；只有明确要求才改代码。
+
+## 报告与执行边界
+
+- **触发词决定模式**：审计、看看、过一遍 → 只读报告；修改、修复、执行、应用 → 才进入 Apply；不确定时先问或只出报告。
+- **Audit / Plan**：只读；输出结论、范围与方法、证据、未执行项与局限；不改文件、不安装工具、不提交。
+- **Apply**：只在用户明确要求时进入；列出改了什么、怎么验、如何回滚；不把「已给建议」写成「已修复」。
+- **执行**：`check` / `audit` 只做只读检测；`init --apply` 与 `--run-gates` / `--with-gates` 只在用户显式要求时执行，后者运行项目自己的 gate 命令。
+- **报告口径**：`0 findings` 只写静态未命中；未执行的命令、测试与脚本检查单列，不能写成通过。
 
 ## 工作流
 

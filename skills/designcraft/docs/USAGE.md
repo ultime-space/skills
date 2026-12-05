@@ -18,6 +18,7 @@
 
 | 我要… | 先读 | 产出 |
 |---|---|---|
+| 整体设计审计 / 过一遍 | `scenarios/audit-design-system.md` + `docs/rules/principles.md` + `docs/rules/process.md` | 合并报告 |
 | 评审颜色 / 对比度 | `docs/language/color.md` + `scenarios/review-color.md` | 评审报告 |
 | 选配色方向 / 从情绪词到三轴 | `docs/guides/color-selection.md` | 方向、起点与收口检查 |
 | 评审排版 / 字号角色 | `docs/language/typesetting.md` + `scenarios/review-typography.md` | 评审报告 |
@@ -78,6 +79,8 @@
 - 不发明档位、角色或设计值；只从既有档位取最近可行档。
 - 对比度先算目标与合成后的值；未知底标 `unverified`，不假装通过。
 - 设计批评与规范评审分开写；分数不能推翻可访问性结论。
+- 批量计算脚本归用户侧；skill 只给公式、判据与检查信号，不生成设计值、不改文件。
+- 是否执行修复、接入自动化或运行脚本，由用户侧 agent 与提示词决定。
 - 不把建议写成强制检查；本 skill 只给报告与建议。
 - 不写实现契约、产品名、内部路径或工具命令。
 

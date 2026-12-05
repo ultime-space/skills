@@ -27,6 +27,7 @@ npx skills add ultime-space/skills --skill designcraft
 
 | 方面 | 做什么 | 入口 |
 |---|---|---|
+| 整体审计 | 按设计值 → 颜色 → 字阶 → 间距 → 布局 → 状态 → 动效 → 感知质量过一遍 | `scenarios/audit-design-system.md` |
 | 设计评审 | 颜色、排版、间距、表面、动效、状态、内容、构图 | `scenarios/review-*.md` |
 | 方案与规格 | 页面 / 组件设计规格、结构方案、风格方案、品牌色 | `scenarios/compose-*`、`refine`、`build-style`、`configure-brand-color` |
 | 配色方向 | 从情绪词拆成冷暖 / 轻重 / 动静，给色相 / 明度 / 彩度起点 | [`docs/guides/color-selection.md`](./docs/guides/color-selection.md) |
@@ -35,6 +36,7 @@ npx skills add ultime-space/skills --skill designcraft
 | 参考复刻 | 外部风格特征、交互逻辑、差异归因、缺口 | `scenarios/reproduce-style.md` |
 | 类型倾向 | 这类项目、这个页面先解决什么 | `docs/practice/project-types.md` |
 | Web 实现 | CSS、状态原语、页面壳、缩放容器、图标落地 | [`platforms/web/`](./platforms/web/README.md) |
+| 小程序实践 | 胶囊 / 安全区 / 窗口模式 / 按压 / 原生层级 / 单位提醒 | [`platforms/miniprogram/`](./platforms/miniprogram/README.md) |
 
 ## 使用说明
 
@@ -161,7 +163,7 @@ npm pack --dry-run    # 查看实际打包文件
 
 ## 版本与兼容
 
-当前版本 `1.2.0`。自 1.0.0 起冻结导出面：`SKILL.md` 的 name / description、`files[]` 打包清单、`docs/` 分层结构、`platforms/<platform>/` 平台目录、三种模式（Audit / Plan / Apply）与 `prompts/output.md` 的输出契约。1.x 内保持兼容的扩展走 minor，破坏性变更走 major 并写明；历史见 [CHANGELOG](./CHANGELOG.md)。
+当前版本 `1.3.0`。自 1.0.0 起冻结导出面：`SKILL.md` 的 name / description、`files[]` 打包清单、`docs/` 分层结构、`platforms/<platform>/` 平台目录、三种模式（Audit / Plan / Apply）与 `prompts/output.md` 的输出契约。1.x 内保持兼容的扩展走 minor，破坏性变更走 major 并写明；历史见 [CHANGELOG](./CHANGELOG.md)。
 
 ## 四条底线
 

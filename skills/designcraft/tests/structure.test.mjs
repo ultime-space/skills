@@ -48,9 +48,11 @@ const REQUIRED = [
   'platforms/web/state-primitives.md',
   'platforms/web/scaled-containers.md',
   'platforms/web/icon-delivery.md',
+  'platforms/miniprogram/README.md',
   'scripts/check-knowledge.mjs',
   'scripts/sync-design-docs.mjs',
   'scenarios/review-typography.md',
+  'scenarios/audit-design-system.md',
   'scenarios/review-color.md',
   'scenarios/review-structure.md',
   'scenarios/review-depth.md',
@@ -308,10 +310,13 @@ void test('generated projections carry no source-only paths', () => {
   }
 })
 
-void test('sync script exists and check mode is documented', () => {
+void test('sync script reads the section manifest', () => {
   const script = read('scripts/sync-design-docs.mjs')
   assert.ok(script.includes('--check'), 'sync script must support --check drift mode')
-  assert.ok(script.includes('MANIFEST'), 'sync script must declare an explicit source whitelist')
+  assert.ok(script.includes('sync-manifest.json'), 'sync script must read the section manifest')
+  const manifest = JSON.parse(read('scripts/sync-manifest.json'))
+  assert.equal(manifest.version, 1)
+  assert.ok(manifest.files.length > 0, 'section manifest must list generated files')
 })
 
 void test('pattern entries keep the five required fields', () => {
@@ -411,6 +416,46 @@ void test('refine.md keeps the diagnosis gate and report boundary', () => {
   for (const term of ['诊断三证', '落地校验', '不产出 HTML']) {
     assert.ok(output.includes(term), `prompts/output.md misses ${term}`)
     assert.ok(template.includes(term), `templates/option-set.md misses ${term}`)
+  }
+})
+
+void test('feedback round design contracts are present', () => {
+  const skill = read('SKILL.md')
+  for (const term of ['纯文本设计知识 skill', '整体设计审计 / 过一遍', 'audit-design-system.md']) {
+    assert.ok(skill.includes(term), `SKILL.md misses ${term}`)
+  }
+
+  const audit = read('scenarios/audit-design-system.md')
+  for (const term of ['设计值', '颜色', '字阶与文字', '间距 / 圆角 / 边界', '布局 / 面 / 光影', '状态', '动效 / 交互', '感知质量', '收口检查', '状态矩阵', '窄屏 / 长文案', '视觉回归快照', '已知例外', '仅源码静态取证', '热区', '面阶']) {
+    assert.ok(audit.includes(term), `audit-design-system.md misses ${term}`)
+  }
+
+  const states = read('scenarios/review-states.md')
+  for (const term of ['媒体与画布', '破图', 'Canvas / 二维码', '重试', '空白容器']) {
+    assert.ok(states.includes(term), `review-states.md misses ${term}`)
+  }
+
+  for (const file of ['prompts/output.md', 'scenarios/review-quality.md', 'templates/review-report.md']) {
+    const text = read(file)
+    assert.ok(text.includes('仅源码'), `${file} misses 仅源码`)
+    assert.ok(text.includes('需真机确认'), `${file} misses 需真机确认`)
+  }
+
+  const usage = read('docs/USAGE.md')
+  for (const term of ['批量计算脚本归用户侧', '不生成设计值', '不改文件']) {
+    assert.ok(usage.includes(term), `USAGE.md misses ${term}`)
+  }
+})
+
+void test('miniprogram platform guide stays design-level', () => {
+  const file = 'platforms/miniprogram/README.md'
+  const text = read(file)
+  for (const term of ['Taro', 'uni-app', '单位换算', '安全区', '原生层级', '胶囊', '系统保留区', '窗口模式', '按项目平台与版本核实']) {
+    assert.ok(text.includes(term), `${file} misses ${term}`)
+  }
+  assert.ok(!/```/.test(text), `${file} must not include code blocks`)
+  for (const term of ['wx.', 'Taro.', 'uni.', 'navigationStyle', 'getMenuButtonBoundingClientRect']) {
+    assert.ok(!text.includes(term), `${file} must stay design-level: ${term}`)
   }
 })
 

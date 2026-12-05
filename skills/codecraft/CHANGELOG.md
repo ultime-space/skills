@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.0 - 2026-12-05
+
+- `check` / `audit` 只做检测；`init --apply` 只在显式要求时写脚手架。
+- A17 补「项目没有显式外部 / 生成边界」的判定档：无边界不构成 `na`，外部形状越过 Wrapper 角色判 `warn`；该判定同时进入前端审计步骤。
+- CLI help 统一 gates 默认关闭，以及 `--no-gates` / `--run-gates` / `--with-gates` 的关系；行为与退出码不变。
+- Markdown 报告新增逐规则 `Rule / Scanned / Findings` 静态覆盖表；JSON `coverage.rules.*.findings` 只增字段。
+- SKILL 路由与 refactor-review 增加 diff / MR 审计路径：`--changed` / `--since` / `--baseline` / `--compare`。
+- 门禁文档补自定义脚本边界：脚本归项目仓库，gate 只声明入口，不随 skill 发布。
+
 ## 3.1.7 - 2026-12-03
 
 - 发布内容检查新增文档头日期规则：`> YYYY-MM-DD` 形式的外发文档头会被拦下。

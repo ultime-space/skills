@@ -6,7 +6,8 @@ description: 面向 JS/TS 仓库的文档组织与 AI 上下文治理（Docscraf
 # Docscraft
 
 > 方向：JS/TS 仓库，默认前端 / Node；文档分层与规则治理不绑定框架，其它技术栈可复用结构与判据。
-> 定位：让文档成为可维护的真源，而不是 AI 的第二次猜测。
+> 定位：纯文本文档治理 skill；默认只读审计并出报告，不附带检查器或修复脚本；需要机检时按交付前清单的命令自建，或接入项目已有工具链。
+> 目标：让文档成为可维护的真源，而不是 AI 的第二次猜测。
 
 ## 范围
 
@@ -30,11 +31,12 @@ description: 面向 JS/TS 仓库的文档组织与 AI 上下文治理（Docscraf
 
 | 任务 | 先读 | 产出 |
 |---|---|---|
-| 审计现有文档 | `docs/rules/00-principles.md` + `docs/rules/01-layers.md` + `scenarios/audit-docs.md` | 只读报告 |
+| 审计现有文档 | `docs/rules/00-principles.md` + `docs/rules/01-layers.md` + `docs/contracts/01-checklist.md` + `scenarios/audit-docs.md` | 只读报告 |
 | 重整文档结构 | `docs/rules/01-layers.md` + `scenarios/reorganize-docs.md` | 迁移计划；确认后执行 |
 | 写 ADR / 决策记录 | `docs/guides/01-adr.md` + `scenarios/write-adr.md` | ADR |
 | 画图表 / 示意图 | `docs/guides/02-diagrams.md` | 选型、写法与读法修订建议 |
 | 治理规则 / 红线 | `docs/rules/03-rule-types.md` + `scenarios/review-rules.md` | 规则清单 / 到期表 |
+| 文档退役 / 归档 | `docs/rules/02-doc-types.md` + `scenarios/retire-docs.md` | 退役清单 / 归档建议 |
 | 文档类型速查 | `docs/rules/02-doc-types.md` | 类型映射 |
 | 文档安全 / 引用与版权 | `docs/rules/04-doc-safety.md` + `docs/contracts/01-checklist.md` | 检查清单 / 处置建议 |
 | 检查 AI 入口 | `docs/contracts/00-ai-context.md` | 入口修订建议 |
@@ -59,6 +61,14 @@ description: 面向 JS/TS 仓库的文档组织与 AI 上下文治理（Docscraf
 | **Apply** | 可改文档，需明确要求 | 改动后的文档与检查结果 |
 
 默认出报告；只有明确要求才改文档。
+
+## 报告与执行边界
+
+- **触发词决定模式**：审计、看看、过一遍 → 只读报告；修改、修复、执行、应用 → 才进入 Apply；不确定时先问或只出报告。
+- **Audit / Plan**：只读；输出结论、范围与方法、证据、未执行项与局限；不改文件、不安装工具、不提交。
+- **Apply**：只在用户明确要求时进入；列出改了什么、怎么验、如何回滚；不把「已给建议」写成「已修复」。
+- **执行**：skill 不附带检查器或修复脚本；需要机检时按交付前清单的命令自建，或接入项目已有工具链。
+- **报告口径**：`0 findings` 只写静态未命中；未执行的命令、测试与脚本检查单列，不能写成通过。
 
 ## 工作流
 

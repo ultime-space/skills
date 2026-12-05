@@ -7,6 +7,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 
 > 方向：设计系统知识。当前覆盖设计原则、设计语言、设计流程、颜色、排版、空间与形状、布局、表面与光影、动效、交互状态、数据 / 图形 / 内容、构图、光学对齐、结构方案、项目类型与页面角色、感知质量、评审与风格。
 > 定位：把视觉判断从「看起来差不多」变成「能引用判据、能算回去、能给出建议」；结构方案只给可选结构、代价与偏好，类型倾向只给「先解决什么」，感知质量只给诊断与修改顺序，都不给唯一答案。
+> 边界：纯文本设计知识 skill；默认只出评审、诊断与规格报告，不修改设计值或代码，不附带执行脚本；落地与自动化由用户侧决定。
 
 ## 范围
 
@@ -15,7 +16,9 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | 覆盖 | 设计原则与语言、设计流程、颜色、排版、空间与形状、布局、表面与光影、动效、交互状态、数据 / 图形 / 内容、构图、光学对齐、结构方案、项目类型与页面角色、感知质量、评审与风格 |
 | 可复用 | 任意设计体系 / 组件产品的设计评审、取档、对比度核对、页面结构、层级、状态、设计规格、结构方案、类型倾向判断、感知质量诊断与风格方案集 |
 | 不适用 | 代码规范与代码架构（用 Codecraft）；文档组织（用 Docscraft）；业务建模 |
-| 不在范围 | 品牌创作、插画、图标绘制；强制检查与阻断性结论；具体实现与工具命令；导航与信息架构、跨页多步流程的编排（页面内步骤与错误呈现仍可评） |
+| 不在范围 | 品牌创作、插画、图标绘制；强制检查与阻断性结论；具体实现、工具命令与框架用法；平台实践只写设计落地所需的最小示例；导航与信息架构、跨页多步流程的编排（页面内步骤与错误呈现仍可评） |
+
+平台对设计决策的约束（系统保留区、安全区、窗口模式、系统手势、设备控件）属于设计知识与实践，可以写；具体实现、接口与框架用法不写。
 
 ## 目录
 
@@ -26,7 +29,8 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | `docs/guides/` | 平台中立的偏好：配色方向等 |
 | `docs/experience/` | 平台中立的方法论：构图 / 风格 / 间距分组 |
 | `docs/practice/` | 结构方案库、项目类型与页面角色 |
-| `platforms/web/` | Web 实现指南、CSS 代码与反例；后续按同结构增加 `platforms/android/`、`platforms/ios/` |
+| `platforms/web/` | Web 落地约束、单位 / 布局 / 状态最小示例与反例；不写框架应用代码；后续按同结构增加 `platforms/android/`、`platforms/ios/` |
+| `platforms/miniprogram/` | 小程序设计实践与平台提醒：胶囊 / 安全区 / 窗口模式 / 按压 / 原生层级 / 单位；不写接口、参数与框架应用代码 |
 | `docs/README.md` · `docs/USAGE.md` | 知识索引与用法 |
 | `scenarios/` | 各维度评审、内容评审、设计批评、页面 / 组件设计规格、风格构建、品牌色配置、评审分级、结构方案 |
 | `prompts/` | 输出格式 |
@@ -38,6 +42,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | 任务 | 先读 | 产出 |
 |---|---|---|
 | 设计任务的前置判断 / 流程 | `docs/rules/principles.md` + `docs/rules/process.md` | 设计决策与输出建议 |
+| 整体设计审计 / 过一遍 | `scenarios/audit-design-system.md` + `docs/rules/principles.md` + `docs/rules/process.md` | 合并报告（只读） |
 | 排版评审 | `docs/language/text.md` + `docs/language/typesetting.md` + `scenarios/review-typography.md` | 评审报告 |
 | 颜色评审 / 对比度 / 渐变 | `docs/language/color.md` + `scenarios/review-color.md` | 评审报告 |
 | 配色方向 / 从情绪词到三轴 | `docs/guides/color-selection.md` | 方向、起点与收口检查 |
@@ -60,6 +65,7 @@ description: 面向设计系统的设计知识：原则、语言、流程、颜�
 | 配置品牌色 | `docs/guides/color-selection.md` + `docs/language/color.md` + `scenarios/configure-brand-color.md` | 可达性结论 + 建议 |
 | 审计分级 / 边界 | `docs/language/color.md` + `docs/rules/a11y.md` + `scenarios/check-contrast-audit.md` | 分级说明 |
 | Web 实现 / CSS / 状态伪类 / 单位换算 | `platforms/web/README.md` + 对应篇 | 实现建议与代码反例 |
+| 小程序设计 / 平台提醒 | `platforms/miniprogram/README.md` | 设计检查与平台核实项 |
 | 平台无关的设计判断 | `docs/language` / `docs/rules` / `docs/guides` / `docs/experience` | 设计建议与判据 |
 | 使用说明 | `docs/USAGE.md` | 模式、任务路由、提示词与输出边界 |
 | 知识库索引 | `docs/README.md` | 阅读顺序与单一归属 |

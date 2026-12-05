@@ -6,7 +6,16 @@
 ## 先读
 
 1. [`README.md`](./README.md) — 安装与 skill 索引。
-2. 对应 skill 的 `SKILL.md` / `README.md` / `VERSION` / `CHANGELOG.md`。
+2. 对应 skill 的 `AGENTS.md` / `SKILL.md` / `README.md` / `VERSION` / `CHANGELOG.md`。
+3. 对应 skill 的 `rules/release.md` — 发布前唯一检查清单。
+
+## 知识与实现边界
+
+- 三层：通用知识（跨项目、跨版本稳定的概念 / 判据 / 公式 / 证据）→ 实践经验（有适用条件的推荐、取舍、反例、最小示例）→ 实现细节（代码、接口参数、配置、构建、版本行为）。
+- 语言与平台是实践线，不是知识边界：Codecraft 当前以 JS/TS 为实践主线，其它语言暂不覆盖、未来可按并列实践线扩展；Docscraft 不限制文档格式；Designcraft 可写平台对设计的约束与适配提醒，具体实现不写。
+- `docs/` 只放平台中立的抽象知识；平台实现与反例只放 `platforms/<platform>/`；平台保留区 / 安全区 / 窗口模式等设计约束可写进设计实践。
+- 工具与格式默认是推荐，不是前置条件；除非它本身是产品契约。
+- 各 skill 的专属约束见 [`skills/codecraft/AGENTS.md`](./skills/codecraft/AGENTS.md)、[`skills/docscraft/AGENTS.md`](./skills/docscraft/AGENTS.md)、[`skills/designcraft/AGENTS.md`](./skills/designcraft/AGENTS.md)。
 
 ## 红线
 
@@ -26,5 +35,5 @@
 ## 发布前
 
 - 每个 skill 的完整清单：`skills/<name>/rules/release.md`。
-- 三个包分别跑 `npm test` + `npm run release-check`；designcraft 另跑 `npm run sync:check`，codecraft 另跑 `npm run self-check`。
+- 三个包分别跑 `npm test` + `npm run release-check`；designcraft 另跑 `npm run sync:check` 与 `npm run integrity:check`，codecraft 另跑 `npm run self-check`。
 - 发布前读对应 `SKILL.md` / `README.md` / `CHANGELOG.md`，确认无内部路径、内部包名、路线图、未发布内容与其它产品名。

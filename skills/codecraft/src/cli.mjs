@@ -47,9 +47,9 @@ Options:
   --force                  With --update-baseline: rebuild even when it would add entries
   --compare <report.json>  Diff current findings against a previous check --format json report (added / resolved; informational, does not change the exit code)
   --exclude <glob>         Skip files when scanning (repeatable; e.g. "evals/fixtures/**")
-  --no-gates               Skip gates in audit / plan
-  --with-gates             Run configured gates in plan
-  --run-gates              Explicitly run configured gates in audit (2.0: required; off by default)
+  --no-gates               Explicitly skip gates in audit / plan; suppresses the audit "gates not run" warning and takes precedence
+  --with-gates             Explicitly run configured gates in plan
+  --run-gates              Explicitly run configured gates in audit (gates are off by default)
   --no-gate-output         Omit gate output from the report
   --fail-fast              Stop gates after the first failure
   --name <name>            Scaffold name (required with --apply)
@@ -749,6 +749,7 @@ const SARIF_RULES = {
 
 function formatReport(meta, findings, ignored, expired, gates) {
   const lines = header(meta)
+  lines.push(...coverageTable(meta.coverage))
   const critical = findings.filter((finding) => finding.critical)
 
   if (critical.length) {
@@ -810,6 +811,22 @@ function formatReport(meta, findings, ignored, expired, gates) {
 
   lines.push(...gateLines(gates))
   return lines.join('\n')
+}
+
+function coverageTable(coverage) {
+  const entries = Object.entries(coverage?.rules ?? {})
+  if (!entries.length) return []
+
+  return [
+    '',
+    '## Coverage',
+    '',
+    '| Rule | Scanned | Findings |',
+    '|---|---:|---:|',
+    ...entries.map(([id, item]) => `| ${id} | ${item.scanned ?? '—'} | ${item.findings ?? 0} |`),
+    '',
+    '> 仅静态检查，0 findings 不等于规则通过。',
+  ]
 }
 
 function formatPlan(meta, findings, plan, gates) {

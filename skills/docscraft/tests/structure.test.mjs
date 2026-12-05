@@ -27,6 +27,7 @@ const REQUIRED = [
   'scenarios/reorganize-docs.md',
   'scenarios/write-adr.md',
   'scenarios/review-rules.md',
+  'scenarios/retire-docs.md',
   'prompts/output.md',
   'templates/AGENTS.md',
   'templates/rules.md',
@@ -141,4 +142,41 @@ void test('diagrams guide keeps the selection table and reading rules', () => {
   }
   // 口径本身要自洽：这份指南自己不用框线字符拼示意图。
   assert.ok(!/[├└│]─/.test(text), '02-diagrams.md must not draw box-character figures')
+})
+
+void test('feedback round audit contracts are present', () => {
+  const skill = read('SKILL.md')
+  assert.match(skill, /审计现有文档[^\n]*01-checklist\.md/, 'SKILL audit route should include the checklist')
+
+  const audit = read('scenarios/audit-docs.md')
+  for (const term of ['阶段 0', 'D1–D13', '01-checklist.md', 'templates/AGENTS.md', 'templates/rules.md', '只给清单']) {
+    assert.ok(audit.includes(term), `audit-docs.md misses ${term}`)
+  }
+
+  const output = read('prompts/output.md')
+  for (const term of ['逐条判定', 'D1–D13', '01-checklist.md']) {
+    assert.ok(output.includes(term), `output.md misses ${term}`)
+  }
+
+  const checklist = read('docs/contracts/01-checklist.md')
+  for (const term of ['机检信号与命令示例', '能力边界', '用户自写脚本', '不依赖任何内部包', 'rg --files', 'markdown-link-check']) {
+    assert.ok(checklist.includes(term), `checklist misses ${term}`)
+  }
+})
+
+void test('retire and records contracts are present', () => {
+  const skill = read('SKILL.md')
+  for (const term of ['文档退役 / 归档', 'scenarios/retire-docs.md']) {
+    assert.ok(skill.includes(term), `SKILL.md misses ${term}`)
+  }
+
+  const retire = read('scenarios/retire-docs.md')
+  for (const term of ['已完成', '已被取代', '已被上游接收', '删除', '归档', '合并', '死链', 'supersedes']) {
+    assert.ok(retire.includes(term), `retire-docs.md misses ${term}`)
+  }
+
+  const types = read('docs/rules/02-doc-types.md')
+  for (const term of ['八种类型', '记录 / 快照', '只读', '归档', 'retire-docs.md']) {
+    assert.ok(types.includes(term), `02-doc-types.md misses ${term}`)
+  }
 })

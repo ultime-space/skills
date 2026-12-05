@@ -2,6 +2,8 @@
 
 面向 AI 编程的 skill 集合。每个 skill 自包含：规则、适配器、版本都在各自目录内；安装交给 [`skills`](https://github.com/vercel-labs/skills) CLI，不在本仓维护 agent 列表。
 
+> 三个 skill 默认只做检测与报告，不代替项目执行；Codecraft 的 CLI 只做静态检测，Docscraft / Designcraft 为纯文本 skill。
+
 [![npm](https://img.shields.io/npm/v/@ultime/codecraft?label=%40ultime%2Fcodecraft&color=black)](https://www.npmjs.com/package/@ultime/codecraft)
 [![npm](https://img.shields.io/npm/v/@ultime/docscraft?label=%40ultime%2Fdocscraft&color=black)](https://www.npmjs.com/package/@ultime/docscraft)
 [![npm](https://img.shields.io/npm/v/@ultime/designcraft?label=%40ultime%2Fdesigncraft&color=black)](https://www.npmjs.com/package/@ultime/designcraft)

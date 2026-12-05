@@ -1,5 +1,6 @@
 node_modules/
 coverage/
+.release/
 *.log
 *.tsbuildinfo
 .DS_Store
