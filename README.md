@@ -161,7 +161,7 @@ npm pack --dry-run
 - 三个包的 `scripts/check-package-content.mjs` 与 `tests/release-content.test.mjs` 保持同一份，由 `boundaries` job 校验。
 - 测试只断言行为与输出效果，用通用夹具；具体产品名只放在边界数据里。CHANGELOG 只写用户可感知变化。
 
-发布走 tag：`package.json` 版本与 tag 对齐后推送，GitHub Actions 用 npm Trusted Publishing（OIDC）发布，不存 token。
+发布走 tag：`package.json` 版本与 tag 对齐后推送，GitHub Actions 用 npm Trusted Publishing（OIDC）发布，不存 token。`main` 受保护，发布改动先走 PR 并通过 required checks；仓库不允许 merge commit，用 squash 合并。合并后从 `origin/main` 打 tag，不要本地 `npm publish`。
 
 ```bash
 git tag codecraft-v<version>
