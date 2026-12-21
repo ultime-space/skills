@@ -163,7 +163,7 @@ npm pack --dry-run    # 查看实际打包文件
 
 ## 版本与兼容
 
-当前版本 `1.3.0`。自 1.0.0 起冻结导出面：`SKILL.md` 的 name / description、`files[]` 打包清单、`docs/` 分层结构、`platforms/<platform>/` 平台目录、三种模式（Audit / Plan / Apply）与 `prompts/output.md` 的输出契约。1.x 内保持兼容的扩展走 minor，破坏性变更走 major 并写明；历史见 [CHANGELOG](./CHANGELOG.md)。
+当前版本 `1.3.1`。自 1.0.0 起冻结导出面：`SKILL.md` 的 name / description、`files[]` 打包清单、`docs/` 分层结构、`platforms/<platform>/` 平台目录、三种模式（Audit / Plan / Apply）与 `prompts/output.md` 的输出契约。1.x 内保持兼容的扩展走 minor，破坏性变更走 major 并写明；历史见 [CHANGELOG](./CHANGELOG.md)。
 
 ## 四条底线
 
