@@ -31,7 +31,7 @@
         "## 12.1 数据色",
         "## 12.4 数据色验证"
       ],
-      "contentHash": "sha256:312265b924990e6edd4d3c45d1d8f9b5016099db79e97ad3ee5dd40648a48596"
+      "contentHash": "sha256:601e93c5c59f7a575fe8a98e141b433c3be454455670f5199665acb67f483b85"
     },
     {
       "source": "language/text.md",
@@ -47,7 +47,7 @@
         "## 5.8 字体接入与回退",
         "## 5.10 评审建议"
       ],
-      "contentHash": "sha256:e47934fec4eb4894b639881821b8e0934f93ead8786109117c7b956aa8d6650e"
+      "contentHash": "sha256:ec9d3b29312c2c682e6ed9d6aa030b4c9d5cdfcd61a8af0cc9a6e1598027c392"
     },
     {
       "source": "language/layout.md",
@@ -78,7 +78,7 @@
         "## 12.3 内容设计",
         "## 12.4 图标与内容验证"
       ],
-      "contentHash": "sha256:5a9d4daff4cccf1eacf264544f6f5b6e326987eba7021d07f8df1ae5ac03baf3"
+      "contentHash": "sha256:15a878307d422bbb09a4ec844aed9cb5f3762944f9f463778b86aa596a8b534a"
     },
     {
       "source": "language/boundary.md",
